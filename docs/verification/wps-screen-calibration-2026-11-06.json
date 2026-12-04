@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "pytest": {"passed": 600, "skipped": 2, "failed": 0},
+  "basis": "User's 1920px WPS screenshots: column width 16 occupies approximately 160 screen pixels at 100 percent",
+  "correction": "Replace the underestimated 7px-per-width projection; budget 1700 screen pixels including all business columns",
+  "projected_sheet_widths_pixels": {
+    "1_TIN_NHAN_GOC": 1660,
+    "2_CHAM_CONG": 1656,
+    "3_TONG_KET": 1670,
+    "4_CAN_KIEM_TRA": 1670,
+    "5_CTV": 1670
+  },
+  "font_sizes_unchanged": [12, 14, 20],
+  "all_business_columns_preserved": true,
+  "source_and_event_ids_remain_internal": true,
+  "production_deployed": false,
+  "actual_wps_render_verified": false,
+  "limitation": "Static workbook calibrated to screenshot scale; cannot auto-detect monitor size or arbitrary OS display scaling"
+}

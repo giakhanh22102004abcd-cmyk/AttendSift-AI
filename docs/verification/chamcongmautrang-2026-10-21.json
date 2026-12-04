@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "78a3790936fc6cef332000c8d535e59798aba0947d735bed698d51104b559a2b",
+  "runtime_passed": true,
+  "desktop_passed": true,
+  "tests_passed": true,
+  "source_tests_passed": 531,
+  "source_tests_skipped": 1,
+  "browser_passed": true,
+  "startup_image_and_navigation_passed": true,
+  "embedded_image_icon_and_light_theme": true,
+  "native_webview_verified_outside_sandbox": true
+}

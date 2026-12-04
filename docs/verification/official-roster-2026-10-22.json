@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-22",
+  "analysis_revision": "official-roster-full-name-order-v3-20261022",
+  "pytest": {
+    "passed": 554,
+    "skipped": 1,
+    "skip_reason": "PostgreSQL-dependent test",
+    "seconds": 52.13
+  },
+  "official_summary_includes_all_active_session_roster_members": true,
+  "no_synthetic_attendance_events": true,
+  "unverified_events_not_counted": true,
+  "namesakes_keep_separate_excel_totals": true,
+  "rotated_complete_name_cloud_pipeline_passed": true,
+  "tone_collision_and_account_conflict_regressions_passed": true,
+  "private_import_file_structure_and_idempotency_passed": true,
+  "production_deployed": false,
+  "cloud_registry_modified": false,
+  "exe_rebuilt": false,
+  "sha256": {
+    "src/utils/excel_export.py": "f55c3e78d97d726fec2408dda34c3869c1602c8eb21b5dbbf006b63d76152535",
+    "src/services/personnel_policy.py": "131d86696b07f193657ced0abb874a7fed11976c108dc0c1dda7f897e58dbbb8",
+    "src/services/analysis_revision.py": "df30e3b140a26c18106871c0388e6e61ac49c9469a1274a3b1536bd3d8037857"
+  },
+  "push_dry_run": "failed: Git credential unavailable; no remote write performed"
+}

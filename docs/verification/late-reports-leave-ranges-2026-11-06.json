@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "analysis_revision": "late-reports-leave-ranges-v9-20261106",
+  "pytest": {"passed": 591, "skipped": 2, "failed": 0},
+  "checks": {
+    "annual_leave_19_to_22_october": "Four valid daily records and 4 days in exported Excel summary; initial AI returned endpoints only",
+    "late_report": "November 2 report for October 30 counts in October; November 1 OT excluded",
+    "window": "Five full days after month end, including year rollover and leap February",
+    "javascript_syntax": "node --check passed for cloud source, published cloud asset and local app",
+    "message_disclosure": "Native details elements without open attribute; body assigned as textContent",
+    "browser_ui_test": "Not run: Playwright unavailable in this environment",
+    "documentation": "Passed",
+    "release_encoding": "Passed",
+    "release_audit": "Passed"
+  },
+  "production_deployed": false,
+  "private_registry_changed": false,
+  "exe_rebuilt": false
+}

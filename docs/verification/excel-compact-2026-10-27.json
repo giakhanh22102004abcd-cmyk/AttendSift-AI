@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-27",
+  "scope": "Compact Excel export, Vietnamese dates and separate CTV OT minutes/hours",
+  "tests": {
+    "passed": 565,
+    "skipped": 2
+  },
+  "checks": [
+    "five_sheets_six_complete_tables",
+    "Arial_12_14_20",
+    "compact_columns_and_rows",
+    "short_reason_full_source_retained",
+    "Vietnamese_date_formats",
+    "formula_and_cache_parity_after_column_reorder",
+    "legacy_and_new_workbook_dashboard_reader",
+    "documentation",
+    "encoding",
+    "repository_layout",
+    "release_audit"
+  ],
+  "preview": {
+    "synthetic_data_only": true,
+    "official_ot_minutes": 210,
+    "official_ot_hours": 3.5,
+    "unpaid_leave_days": 0.5,
+    "contractor_ot_minutes": 90,
+    "contractor_ot_hours": 1.5,
+    "sha256": "c63624216f241f2a57a43f96ccfa51a5b0e83b940fd02c2aff762ddc18031d96"
+  },
+  "removed": [
+    "detail_compensation_method",
+    "detail_notes",
+    "detail_review_flag",
+    "summary_paid_break_total",
+    "ctv_personnel_code",
+    "ctv_paid_break_column",
+    "ctv_classification_explanation"
+  ],
+  "production_deployed": false,
+  "exe_rebuilt": false,
+  "source_sha256": {
+    "src/app/workbook_view.py": "0877eaafa99981df1e391e15154d0ab4f0e77a4f68bf572157ecf7d41a5a66db",
+    "src/utils/excel_export.py": "51c492a1826affbd850596b6610ab06c65a2f8c9bbbb54d721ab82abd9801f4a",
+    "src/utils/formula_cache.py": "94003472f44c7b9ee2fc2e4ac072869a19dd94bb1638f351bbd26cddaa525eda",
+    "src/utils/personnel_excel.py": "f48a6edfeff52299adb2b27e9665565face386e6bf1901ab86711f4eadefab37",
+    "src/utils/workbook_columns.py": "5b5e308624861ef9833d1da89de409209d35379d4dc72089c44524022925abef",
+    "src/utils/workbook_style.py": "05c7dfe631a93b521c1ef63bff50dc9691e080d4690467629be5d2cbdf18f8cb"
+  }
+}

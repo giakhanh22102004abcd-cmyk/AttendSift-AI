@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-22",
+  "scope": "Date-scoped mixed leave and pending makeup requests",
+  "full_suite": {
+    "passed": 562,
+    "skipped": 1
+  },
+  "focused_suite_after_additional_existing_ot_regression": {
+    "passed": 9
+  },
+  "checks": [
+    "documentation",
+    "release_audit",
+    "git_diff_check"
+  ],
+  "production_deployed": false,
+  "real_employee_records_changed": false,
+  "policy": "Each leave category belongs to its dated clause; unconfirmed makeup neither creates nor consumes OT."
+}

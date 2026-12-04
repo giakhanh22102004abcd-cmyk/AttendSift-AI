@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-06",
+  "pytest": {"passed": 600, "skipped": 2, "failed": 0},
+  "checks": {
+    "screen_width": "Synthetic five-sheet workbook: projected widths between 1300 and 1500 pixels, spread under 150 pixels",
+    "zoom": "Detail sheet 80 percent; other sheets 100 percent",
+    "fonts": "Arial body 12, column headers 14, main title 20",
+    "multiline": "15-line synthetic source message preserved; source and CTV row heights accommodate all lines",
+    "headers": "Word-wrap based height with filter padding, without the old 90-point cap",
+    "rows": "Old 120-point cap removed; maximum 409 points per Excel row",
+    "totals": "Annual leave 4 days and payroll OT 210 minutes verified in generated Excel",
+    "identifiers": "Source ID and Event ID remain excluded from exported columns"
+  },
+  "production_deployed": false,
+  "exe_rebuilt": false,
+  "visual_wps_test": "Not performed; workbook structure, cells, styles and saved views verified with openpyxl"
+}

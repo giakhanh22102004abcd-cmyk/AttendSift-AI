@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-18",
+  "platform": "Windows x64",
+  "python": "3.11.9",
+  "source_commit": "b88d276bd395483d511dce69e39fe6fa0bc898af",
+  "tests": {
+    "passed": 429,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python -B -m pytest -q -p no:cacheprovider tests",
+    "dependencies": [
+      "requirements-build.txt",
+      "requirements-dev.txt"
+    ]
+  },
+  "exe": {
+    "sha256": "839d6c3e94435f5c68f8e4b7695dd92f2d2bd11e5d0fba2163b86cd45971bddf",
+    "runtime_passed": true,
+    "runtime_checks": {
+      "webview": "ok",
+      "requests": "ok",
+      "openpyxl": "ok",
+      "template": "ok"
+    },
+    "browser_checks": {
+      "server_passed": true,
+      "neural_terminal": true,
+      "tabs_passed": true,
+      "javascript_errors": []
+    },
+    "native_webview_passed": false
+  },
+  "limitations": [
+    "Embedded WebView2 did not complete loading in the packaging environment.",
+    "Browser checks used synthetic local data and headless Microsoft Edge.",
+    "No live Chatwork/AI accuracy or time-savings benchmark was performed.",
+    "Test results do not establish complete source history or compatibility with every Windows machine."
+  ]
+}

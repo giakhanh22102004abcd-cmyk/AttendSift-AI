@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-27",
+  "scope": "Remove redundant Excel columns and explanatory banners; dated employee status and explicit makeup choices",
+  "tests": {
+    "passed": 573,
+    "skipped": 2
+  },
+  "checks": [
+    "five_sheets_with_blank_subtitles",
+    "no_actual_ot_columns",
+    "no_paid_break_column",
+    "no_ctv_leave_day_column",
+    "salary_ot_and_formula_cache_preserved",
+    "dated_membership_uses_work_date",
+    "frozen_registry_snapshots",
+    "makeup_choice_and_90_minute_duration",
+    "Vietnamese_dates",
+    "source_evidence_preservation",
+    "JavaScript_syntax_stdin",
+    "shared_assets",
+    "documentation",
+    "encoding",
+    "repository_layout",
+    "release_audit",
+    "browser_delivery_manifest"
+  ],
+  "preview_sha256": {
+    "MAU_CHAM_CONG_MOI_THANG_10_2026.xlsx": "c6a92f266ecc79db170b111a036e9bb2dd6dc9ddecf2923680a8736e9ca66ad0",
+    "MAU_CHAM_CONG_MOI_THANG_11_2026.xlsx": "f6a7d5ac5edbe03edde10a8e7b711f60ca4a6663097f542a066766928f1b1932"
+  },
+  "production_deployed": false,
+  "private_registry_changed": false,
+  "exe_rebuilt": false,
+  "source_sha256": {
+    "src/app/presentation.py": "1fdf1126f53774fbc9c971d1c651f6e3950383fd5b3ab865f9e4741d5176371d",
+    "src/app/workbook_view.py": "cd706ccdf8808949b0d4a0692e38e837cfe074742783be241c27bd62d59e2012",
+    "src/services/analysis_revision.py": "5b5dd830ecfffde672792cc465ef530bf8d1476dcadfed5b8d41318d0a66f7f5",
+    "src/services/employee_registry.py": "73e5d2c95d33802d73615e7f3de4a4ce666edba18338552066b5741825c3cb59",
+    "src/services/export_service.py": "6f4469cfb92ae71208e5f771c62212891edee2cbf61bd7837c468c328e0c2569",
+    "src/services/personnel_policy.py": "08e101894bf8ba062dadd32f64fbfd4ad20ef87fb44ec4fc70c35b087391fbcf",
+    "src/services/source_reconciliation.py": "993627d5c25bb3e0fb489cc1c9c3ba662b7dd8c024c5bdd253321b50d0a2d5ee",
+    "src/utils/excel_export.py": "7fcbf06021265be67fc6216e07dc7db0a26334ed2dd629bfe9336444d67f3e4a",
+    "src/utils/formula_cache.py": "196c6e5bab430046f67f699b212ab757fd32117a3906a5eaaa5146af866b07ad",
+    "src/utils/workbook_columns.py": "5c0ff7c2efc0dbe7f7cf43766ed3b814623383d4f64c99470420d93bef55064d",
+    "src/utils/workbook_style.py": "94acc15cd0e6a30532f2836b2783127e18d98384af8a56c8d7d0f8dce5c06042"
+  }
+}

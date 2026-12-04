@@ -1,0 +1,44 @@
+SETUP MÁY NGƯỜI KHÁC — CHAMCONG.EXE
+
+1. CHẠY TRÊN MÁY WINDOWS KHÁC
+- Dùng Windows 10/11 64-bit.
+- Giải nén toàn bộ file "setup may ng khac.zip" vào thư mục có quyền ghi,
+  ví dụ Documents\ChamCong. Không chạy trực tiếp bên trong file ZIP.
+- Mở ChamCong.exe. Không cần cài Python.
+- Nếu cửa sổ ứng dụng không mở được, thử MO_BANG_TRINH_DUYET.bat
+  rồi truy cập http://127.0.0.1:8766 trên Edge hoặc Chrome.
+  Giữ cửa sổ lệnh đang chạy trong thời gian sử dụng ứng dụng.
+
+2. THIẾT LẬP LẦN ĐẦU
+- Vào Thiết lập, nhập mã kết nối Chatwork của tài khoản được phép sử dụng.
+- Kiểm tra kết nối và chọn nhóm dùng để chấm công.
+- Nhập mã kết nối dịch vụ phân tích và kiểm tra kết nối.
+- Vào Nhân viên, nhập danh sách chính thức của đơn vị.
+- Đồng bộ tin nhắn, chọn tháng, phân tích và kiểm tra các dòng cần xác nhận.
+- Xuất Excel sau khi kiểm tra kết quả.
+- Cần Internet khi kết nối Chatwork và dịch vụ phân tích.
+
+3. DỮ LIỆU VÀ FILE EXCEL
+- Ứng dụng tự tạo các thư mục data, config, outputs, backups và logs
+  bên cạnh ChamCong.exe. Để nguyên các thư mục này khi tiếp tục sử dụng.
+- File Excel tải qua giao diện web nằm trong thư mục tải xuống của trình duyệt.
+- Đây là bản chạy độc lập trên máy cá nhân; dữ liệu không tự đồng bộ
+  với website Vercel hoặc máy khác.
+- Nếu chuyển dữ liệu cũ, dùng chức năng Sao lưu và khôi phục trong Thiết lập.
+  Khóa kết nối cần nhập lại trên máy mới.
+
+4. ĐỒNG BỘ THEO LỊCH VÀ CẬP NHẬT
+- Nếu dùng lịch tự động, thiết lập lịch trên máy mới; máy phải bật
+  và tài khoản Windows đã đăng nhập theo hướng dẫn trong ứng dụng.
+- Đóng ứng dụng trước khi thay ChamCong.exe bằng phiên bản mới.
+- Giữ lại các thư mục dữ liệu cũ khi cập nhật.
+- Sau khi cập nhật quy tắc phân tích, tạo phiên mới và xuất lại Excel.
+  Báo cáo và file Excel đã xuất trước đó không tự thay đổi.
+
+5. KHI KHÔNG CHẠY ĐƯỢC
+- Kiểm tra thư mục đã giải nén có quyền ghi và cổng 8766 có bị dùng không.
+- Dùng Edge/Chrome theo cách ở mục 1 nếu máy thiếu WebView2.
+- Xem logs\application.log để xác định lỗi khởi động.
+
+Bộ phát hành chỉ chứa chương trình và hướng dẫn; không kèm tài khoản,
+khóa API, cơ sở dữ liệu hay danh sách nhân viên của máy đóng gói.

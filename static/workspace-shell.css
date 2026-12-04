@@ -1,0 +1,123 @@
+/* Workspace shell: final layout layer, loaded after brand-theme.css.
+   It consumes the tokens declared there and never introduces a new colour family.
+   Control IDs, the order of content inside each page and all behaviour are unchanged.
+   Verified sizes are left alone: 52px/48px form controls, 48px journey targets,
+   the 400px/260px ceiling of the overview visual. */
+
+/* 1. Page context in the header -------------------------------------------- */
+body>.header .header-context{display:flex;align-items:center;gap:var(--space-2);min-width:0;margin:0;
+ font:600 var(--text-s)/1.4 var(--font-ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+body>.header .header-product{font-weight:400;color:var(--muted);white-space:nowrap}
+body>.header #pageLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body>.header #pageLabel::before{content:'/';margin-right:var(--space-2);font-weight:400;color:var(--line-strong)}
+body>.header .version{font-size:11px;letter-spacing:.02em}
+
+/* 2. Navigation follows the workflow ---------------------------------------- */
+.nav-group-label{display:none}
+@media(min-width:1001px){
+ body:has(.work-overview)>.nav,
+ body:has(#control-dashboard.reference-console:not([hidden]))>.nav{gap:var(--space-1);padding:var(--space-5) var(--space-3) 20px;overflow-y:auto}
+ body:has(.work-overview)>.nav::before{padding:0 9px 18px}
+ body:has(.work-overview)>.nav::after{content:'Chấm công từ tin nhắn Chatwork';font:400 11px/1.5 var(--font-ui);letter-spacing:0;color:var(--muted)}
+ body>.nav .nav-group-label{display:block;margin:14px 0 2px;padding:0 10px;font:600 11px/1.6 var(--font-ui);letter-spacing:.02em;color:var(--muted)}
+ /* Every item gets a 20px marker box so the labels share one left edge. */
+ body:has(.work-overview)>.nav .nav-item::before{content:'';display:grid;place-items:center;flex:none;width:20px;height:20px;margin:0;
+  border-radius:50%;opacity:1;background:radial-gradient(circle,currentColor 0 2.5px,transparent 3px)}
+ body:has(.work-overview)>.nav .nav-item[data-step]::before{content:attr(data-step);background:transparent;border:1px solid var(--line-strong);
+  font:600 11px/1 var(--font-ui);color:inherit}
+ body:has(.work-overview)>.nav .nav-item[data-step].active::before{background:var(--brand);border-color:var(--brand-ink);color:#211a00}
+}
+@media(max-width:1000px){
+ /* Phones have no sidebar brand: the header carries the product mark and name. */
+ body>.header .header-context::before{content:'AI';display:inline-grid;place-items:center;flex:none;width:28px;height:28px;
+  border:1px solid #c4a02770;border-radius:var(--radius-s);background:#ffcc000d;font-size:11px;color:var(--brand-ink)}
+ body>.header .header-product{color:var(--ink);font-weight:600}
+ body>.header #pageLabel{display:none}
+ body:has(.work-overview)>.nav .nav-item,body:has(#control-dashboard.reference-console:not([hidden]))>.nav .nav-item{font-size:11px}
+ /* Overview and function pages are separate views on phones too. */
+ body:has(.work-overview) .container[hidden]{display:none!important}
+}
+
+/* 3. One type system: no decorative monospace, 11px floor (9px only inside the fixed orb) */
+.work-overview .dash-topline h1,.page .page-title h1{font:600 var(--text-xl)/1.25 var(--font-ui);letter-spacing:-.4px}
+.work-overview .dash-kicker[hidden]{display:none}
+.work-overview #dash-clock,.work-overview .dash-statusbar,.work-overview .dash-statusbar span{font-family:var(--font-ui);font-variant-numeric:tabular-nums}
+.work-overview .dash-statusbar{align-items:center;font-size:var(--text-xs);border-radius:var(--radius-s)}
+.work-overview #dash-source-badge{padding:2px 10px;border:1px solid #d5bd60;border-radius:999px;background:var(--brand-soft);
+ font-size:11px;letter-spacing:.03em;color:#684f00}
+.reference-console .panel-code,.work-overview .journey-kicker,.reference-console .dash-panel>header>span,
+.work-overview .people-summary header #people-status,.work-overview .process-stream article>span,
+.operation-sidebar header>span,.operation-sidebar header>small{font:600 11px/1.5 var(--font-ui);letter-spacing:.04em}
+.reference-console .dash-panel strong,.reference-console .flow-channel strong,
+.work-overview .people-summary td.people-number,.work-overview .people-summary .people-ot-cell strong,
+.work-overview .people-summary code,.reference-console .explanation-card span{font-family:var(--font-ui);font-variant-numeric:tabular-nums}
+.reference-console .flow-channel span:not(.flow-port),.reference-console .flow-channel small,
+.reference-console .neural-footer span,.reference-console .brain-process-label,.reference-console .cinematic-toggle,
+.work-overview .people-summary code,.reference-console .dash-panel small,.reference-console blockquote span,
+.work-overview #process-detail{font-size:11px;line-height:1.45}
+.reference-console .flow-channel span:not(.flow-port){font-family:var(--font-ui);letter-spacing:.02em}
+/* Earlier layers size these with an ID in the selector; the same weight is needed to lift them to 11px. */
+.work-overview #overview-statistics .dash-metrics .panel-code,.work-overview #overview-statistics .dash-metrics small,
+.work-overview #overview-visual-tools .process-stream article>span{font-size:11px}
+/* Inside the visual the larger text is paid for with tighter leading and 2px less padding,
+   so the block keeps its verified 400px ceiling even where a caption wraps to two lines. */
+@media(min-width:1001px){
+ .work-overview #overview-visual .flow-channel{padding-block:6px}
+ .work-overview #overview-visual .flow-channel span:not(.flow-port){font-size:11px;line-height:1.3}
+ .work-overview #overview-visual .flow-channel strong{line-height:1.15}
+ .work-overview #overview-visual .flow-channel small{font-size:11px;line-height:1.2}
+}
+.work-overview .people-filters button,.work-overview .people-tools label,.work-overview .overview-details>summary span,
+.reference-console .explanation-toolbar label,.reference-console .explanation-card small{font-size:var(--text-xs)}
+.reference-console .dash-narrative{font-size:var(--text-s);line-height:1.6}
+.operation-sidebar .orbit-center small{font-size:9px}
+.operation-sidebar .orb-feedback p{font-size:var(--text-xs);line-height:1.55}
+.operation-sidebar .orb-steps li{font-size:11px;letter-spacing:0}
+.operation-sidebar .orb-back{font-size:var(--text-s)}
+
+/* 4. Overview: one summary row, one primary action ------------------------- */
+.work-overview .overview-brief{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin:0 0 var(--space-4)}
+.work-overview .overview-brief .dash-live-summary{flex:1;min-width:0;margin:0;padding:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.work-overview .overview-brief .overview-actions{flex:none;margin:0}
+@media(min-width:1001px){
+ .work-overview .overview-actions .overview-primary{min-height:44px;padding:10px 20px;border-radius:var(--radius-m);font-size:14px}
+ .work-overview .dash-toolbar button{min-height:38px;border-radius:18px;font-size:var(--text-s)}
+}
+@media(max-width:1000px){
+ .work-overview .overview-brief{flex-direction:column;align-items:stretch;gap:var(--space-3)}
+ .work-overview .overview-brief .overview-actions .overview-primary{width:100%}
+}
+.work-overview .overview-journey h2,.work-overview .overview-journey>header p{letter-spacing:0}
+/* Key figures form a summary rail beside the visual: label left, value right, no empty card area. */
+.work-overview .overview-kpis article{border-radius:var(--radius-l)}
+.work-overview .overview-kpis article strong{font-variant-numeric:tabular-nums}
+@media(min-width:1251px){
+ .work-overview .overview-hero{grid-template-columns:minmax(260px,.52fr) minmax(0,1.7fr)}
+ .work-overview .overview-hero>.overview-kpis{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:var(--space-3)}
+ .work-overview .overview-hero>.overview-kpis article{flex-direction:row;align-items:center;justify-content:space-between;
+  gap:var(--space-3);min-height:0;padding:var(--space-3) 18px}
+ .work-overview .overview-hero>.overview-kpis article>span{font-size:var(--text-s);line-height:1.45}
+ .work-overview .overview-hero>.overview-kpis article strong{flex:none;margin:0;font-size:30px;line-height:1.1}
+}
+
+/* 5. Function pages: visible boundaries for secondary actions -------------- */
+body .page button:not(.primary):not(.danger):not([role=tab]),
+.work-overview .dash-toolbar button,.work-overview .people-pagination button{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+body .page button:not(.primary):not(.danger):not([role=tab]):hover,
+.work-overview .dash-toolbar button:hover,.work-overview .people-pagination button:hover{background:var(--surface-raised);border-color:var(--brand-ink)}
+body .page button:not(.primary):not(.danger):not([role=tab]):disabled,
+.work-overview .people-pagination button:disabled{border-color:var(--line)}
+/* The same boundary on the overview: session and source pickers, search, filter chips, evidence actions, pause toggle. */
+.work-overview .dash-toolbar select,.work-overview .explanation-toolbar select,.work-overview .people-tools input,
+.work-overview .people-tools button:not([aria-pressed=true]):not(:disabled),
+.work-overview .people-file-tools button:not(:disabled),.work-overview .evidence-actions button:not(:disabled),
+.work-overview .neural-panel .cinematic-toggle{border-color:var(--line-strong)}
+body .page button{font-size:var(--text-s)}
+.page .page-title p{font-size:var(--text-m);line-height:1.6;color:var(--muted)}
+
+/* 6. Motion is optional ---------------------------------------------------- */
+@media(prefers-reduced-motion:reduce){
+ html:not([data-motion-policy=full]) body>.nav .nav-item,
+ html:not([data-motion-policy=full]) .page button,
+ html:not([data-motion-policy=full]) .overview-actions button{transition:none}
+}

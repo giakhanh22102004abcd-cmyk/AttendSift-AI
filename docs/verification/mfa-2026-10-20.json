@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-20",
+  "environment": "Windows x64 / Python 3.11.9 / Microsoft Edge headless",
+  "unit_tests": {
+    "command": "python -m pytest -q",
+    "passed": 516,
+    "skipped": 1,
+    "skipped_reason": "Dedicated Postgres test database unavailable locally",
+    "postgres_concurrency": "Configured in Linux CI; not executed locally or confirmed in CI yet"
+  },
+  "browser_mfa": {
+    "login_with_both_factors": true,
+    "missing_code_blocked": true,
+    "expired_code_blocked": true,
+    "replay_in_separate_browser_blocked": true,
+    "recovery_navigation": true,
+    "widths_without_horizontal_overflow": [320, 390, 768, 1440],
+    "javascript_errors": []
+  },
+  "browser_regressions": {
+    "password_only_login_when_mfa_not_configured": true,
+    "password_recovery": true,
+    "recovery_mobile_layout": true,
+    "login_animation_and_fallback": true
+  },
+  "new_dependency": {
+    "name": "pyotp",
+    "version": "2.10.0",
+    "osv_findings": []
+  },
+  "deployment": {
+    "production_activation_confirmed": false,
+    "requires": ["Owner phone pairing", "Vercel secret environment variables", "Deployment of new source"]
+  }
+}

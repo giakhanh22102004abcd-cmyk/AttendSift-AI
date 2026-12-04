@@ -1,0 +1,206 @@
+{
+  "date": "2026-10-21",
+  "scope": "README, shared workspace navigation and offline proposal; synthetic UI fixtures only",
+  "pytest": {
+    "passed": 542,
+    "skipped": 1,
+    "skip_reason": "PostgreSQL-dependent test",
+    "seconds": 44.89
+  },
+  "proposal": {
+    "pages": 13,
+    "layout_passed": true,
+    "pdf_text_passed": true,
+    "diagrams": 4,
+    "formats": [
+      "md",
+      "html",
+      "pdf",
+      "docx"
+    ],
+    "page_measurements": [
+      {
+        "page": 1,
+        "overflow": 0,
+        "contentBottom": 965.796875,
+        "limit": 1032
+      },
+      {
+        "page": 2,
+        "overflow": 0,
+        "contentBottom": 960.265625,
+        "limit": 1058
+      },
+      {
+        "page": 3,
+        "overflow": 0,
+        "contentBottom": 1002.359375,
+        "limit": 1058
+      },
+      {
+        "page": 4,
+        "overflow": 0,
+        "contentBottom": 1013.984375,
+        "limit": 1058
+      },
+      {
+        "page": 5,
+        "overflow": 0,
+        "contentBottom": 995.203125,
+        "limit": 1058
+      },
+      {
+        "page": 6,
+        "overflow": 0,
+        "contentBottom": 994.5625,
+        "limit": 1058
+      },
+      {
+        "page": 7,
+        "overflow": 0,
+        "contentBottom": 967.9375,
+        "limit": 1058
+      },
+      {
+        "page": 8,
+        "overflow": 0,
+        "contentBottom": 941.171875,
+        "limit": 1058
+      },
+      {
+        "page": 9,
+        "overflow": 0,
+        "contentBottom": 1042.5625,
+        "limit": 1058
+      },
+      {
+        "page": 10,
+        "overflow": 0,
+        "contentBottom": 1047.359375,
+        "limit": 1058
+      },
+      {
+        "page": 11,
+        "overflow": 0,
+        "contentBottom": 889.890625,
+        "limit": 1058
+      },
+      {
+        "page": 12,
+        "overflow": 0,
+        "contentBottom": 994.921875,
+        "limit": 1058
+      },
+      {
+        "page": 13,
+        "overflow": 0,
+        "contentBottom": 867.3125,
+        "limit": 1058
+      }
+    ],
+    "heading_font": "Arial; removed serif fallback and negative tracking"
+  },
+  "workspace": {
+    "cloud": {
+      "navigation": [
+        "employees",
+        "sync",
+        "export"
+      ],
+      "widths": [
+        320,
+        390,
+        768,
+        1440,
+        1600
+      ],
+      "javascript_errors": [],
+      "mutating_requests": []
+    },
+    "local": {
+      "navigation": [
+        "employees",
+        "sync",
+        "export"
+      ],
+      "widths": [
+        320,
+        390,
+        768,
+        1440,
+        1600
+      ],
+      "javascript_errors": [],
+      "mutating_requests": []
+    }
+  },
+  "responsive": {
+    "cloud": {
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "alignment": true,
+      "bounded_panels": true,
+      "javascript_errors": []
+    },
+    "local": {
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "alignment": true,
+      "bounded_panels": true,
+      "javascript_errors": []
+    }
+  },
+  "cloud_dashboard": {
+    "desktop": true,
+    "mobile": true,
+    "cloud_excel": true,
+    "original_tabs": true,
+    "neural_animation": true,
+    "javascript_errors": [],
+    "failed_requests": [],
+    "unintended_posts": []
+  },
+  "docx": {
+    "structure_passed": true,
+    "embedded_diagrams": 4,
+    "visual_pagination_in_word_wps_verified": false
+  },
+  "live_apis_called": false,
+  "production_deployed": false,
+  "exe_rebuilt": false,
+  "sha256": {
+    "docs/proposal/DE_AN.md": "bacd6559491c7e1358d78346a00e041333e162625362d4ae1967186524f1cb31",
+    "docs/proposal/DE_AN_ATTENDSIFT_AI.pdf": "e2158766903c7ff15a9d3cab5360b67da98077094d2b1a25ee04a19defc47361",
+    "docs/proposal/DE_AN_ATTENDSIFT_AI.docx": "c45fc322a2f3a291e4ba35dc38e87dba1af0a513c2ee43bb204e94d8ca98be4e",
+    "docs/proposal/DE_AN_ATTENDSIFT_AI.html": "ee3138a37546a731968e7d889f9221a48712ed99ac3e8f086f904091a71a1e8c"
+  },
+  "reference_pdf": {
+    "filename": "He_thong_cham_cong_Chatwork_User_System_Data_Flow.pdf",
+    "sha256": "d3a9e82c9ec5acb01670482942b15b7b40d1684440d1a61a18e630a5ccbd3ed0",
+    "pages": 17
+  },
+  "documentation": {
+    "documents": 66,
+    "local_links_and_assets": 187,
+    "utf8_passed": true
+  },
+  "release_boundary": {
+    "tracked_files": 395,
+    "layout_passed": true,
+    "asset_allowlist_passed": true,
+    "privacy_pattern_scan_passed": true,
+    "scan_is_not_penetration_test": true
+  }
+}

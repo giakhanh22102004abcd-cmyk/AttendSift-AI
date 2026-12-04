@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-23",
+  "scope": "Shared company Excel layout; business columns first; backwards-compatible dashboard reader",
+  "tests": {
+    "passed": 565,
+    "skipped": 1
+  },
+  "checks": [
+    "five_sheets",
+    "six_complete_tables",
+    "four_outer_borders",
+    "Arial_12_14_20",
+    "source_text_preservation",
+    "formula_translation_and_numeric_cache",
+    "legacy_and_new_workbook_reader",
+    "documentation",
+    "encoding",
+    "repository_layout",
+    "release_audit"
+  ],
+  "preview": {
+    "synthetic_data_only": true,
+    "official_ot_minutes": 210,
+    "official_ot_hours": 3.5,
+    "unpaid_leave_days": 0.5,
+    "contractor_ot_hours": 1.5,
+    "sha256": "c2829e01c686deba687f9ae76b399fc19f83c8c7668af7ca1c3ef5e1c69b8789"
+  },
+  "production_deployed": false,
+  "exe_rebuilt": false
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-06",
+  "pytest": {"passed": 599, "skipped": 2, "failed": 0},
+  "scope": "Attendance workbook presentation only; no production data migration",
+  "removed_export_columns": ["Source ID", "Event ID"],
+  "checks": {
+    "internal_identifiers": "Source snapshot and event objects remain unchanged after export",
+    "totals": "Formula references and cached OT/leave totals verified",
+    "summary_reader": "Can count rows without exported event identifiers; legacy ID workbooks remain supported",
+    "layout": "Numeric columns compacted; text wraps; per-sheet opening zoom 65-100 percent and top-left A1",
+    "synthetic_excel": "Five sheets; no Source ID or Event ID columns; annual leave 4 days; OT 210 minutes"
+  },
+  "production_deployed": false,
+  "exe_rebuilt": false,
+  "wps_visual_check": "Not performed; XLSX cells, styles, tables, formulas and views verified with openpyxl"
+}

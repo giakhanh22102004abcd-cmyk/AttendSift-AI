@@ -1,0 +1,170 @@
+/* Two reference-derived compositions; all numbers and controls reuse the existing app. */
+.reference-console{--console-accent:#806000;--console-border:#d9e0e8;max-width:1600px;padding:12px 16px 28px;font-family:Consolas,'Segoe UI',monospace}
+body:has(#control-dashboard.reference-console:not([hidden]))>.header{height:38px;padding-top:8px;padding-bottom:8px}
+body:has(#control-dashboard.reference-console:not([hidden]))>.nav{min-height:36px;padding:3px 16px}
+body:has(#control-dashboard.reference-console:not([hidden]))>.nav .nav-item{padding:6px 12px;font-size:11px}
+.reference-console .dash-panel{border-radius:3px;border-color:var(--console-border);padding:11px;background:linear-gradient(140deg,#fffffff5,#fffffffc)}
+.reference-console .dash-topline{margin-bottom:8px}.reference-console .dash-topline h1{font-size:21px;margin:3px 0}.reference-console .dash-topline p{font-size:10px}.reference-console .dash-kicker{font-size:8px}
+.reference-console .dash-toolbar{gap:7px}.reference-console .dash-toolbar select{min-height:29px;padding:5px;font-size:10px}.reference-console .dash-toolbar button{font-size:10px;padding:6px 10px}.reference-console .motion-indicator{flex-basis:auto;font-size:9px}
+.console-view-switch{display:flex;align-items:center;gap:5px;margin:8px 0;border:1px solid var(--console-border);background:#ffffff;padding:5px}
+.console-view-switch button{padding:7px 14px;border:1px solid transparent;background:transparent;color:#566171;letter-spacing:.08em;font:10px Consolas,monospace;border-radius:2px}
+.console-view-switch [aria-pressed='true']{color:var(--console-accent);border-color:var(--console-accent);background:color-mix(in srgb,var(--console-accent) 12%,transparent)}
+.console-view-switch>span{font-size:9px;color:#566171;margin-left:auto;padding-right:8px}
+.reference-console .dash-statusbar{font-size:9px;padding:6px 9px;margin-bottom:7px;gap:12px}.reference-console .dash-live-summary{font-size:10px;padding-bottom:8px;line-height:1.4}
+.console-kpi-deck{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.console-kpi-deck .dash-metrics,.console-kpi-deck .people-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+.reference-console .dash-metrics .dash-panel,.console-kpi-deck .people-kpis article{padding:10px;min-height:90px;border-radius:3px;position:relative;overflow:hidden}
+.reference-console .dash-metrics .panel-code{font-size:7px;letter-spacing:.04em;padding-right:30px;min-height:16px}.reference-console .metric-label{font-size:10px;margin-top:3px}.reference-console .dash-metrics strong{font-size:28px;margin:6px 0 4px}
+.reference-console .dash-metrics small{font-size:8px;line-height:1.3;max-width:95%}.reference-console .panel-signature{width:30px;top:6px;right:6px;height:22px}.reference-console .metric-spark{display:none}.reference-console .metric-bars{position:absolute;right:9px;top:40px;gap:2px;height:19px;opacity:.27;width:30%;overflow:hidden}.reference-console .metric-bars i{flex:0 0 3px}
+.console-kpi-deck .people-kpis article>span{font-size:9px;line-height:1.5}.console-kpi-deck .people-kpis strong{font-size:28px;margin:14px 0 0}.console-kpi-deck .people-kpis article>i{height:2px}
+.reference-console .dash-upper{grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.reference-console .dash-panel>header{padding-bottom:7px;margin:0 0 8px;gap:8px}.reference-console .dash-panel h2{font-size:11px;letter-spacing:.02em}.reference-console .dash-panel>header>span{font-size:7px}.reference-console .header-signature{flex-basis:28px;width:28px;height:18px}
+.reference-console .dash-upper .dash-chart{height:94px}.reference-console .dash-upper .dash-chart svg{height:68px}.reference-console .chart-axis{font-size:7px;margin-top:3px}.reference-console .chart-scope{font-size:8px;margin-top:5px;line-height:1.4}
+.reference-console .session-breakdown{min-height:94px}.reference-console .session-breakdown>div{font-size:9px;grid-template-columns:90px 1fr 22px;margin:6px 0}.reference-console .health-metrics{margin-bottom:8px;gap:8px;float:none;width:auto}.reference-console .health-metrics strong{font-size:21px}.reference-console .health-metrics span{font-size:8px}
+.reference-console .dash-upper .compact-chart{height:48px;margin:0}.reference-console .dash-upper .compact-chart svg{height:31px}.reference-console .dash-upper .compact-chart .chart-axis{display:none}
+.reference-console .neural-panel{margin-bottom:0;padding:9px 12px 8px;background:radial-gradient(ellipse at 50% 45%,#ffffff30,transparent 50%),#ffffff;border-color:var(--console-border)}
+.reference-console .neural-panel .intro{height:330px}.reference-console .neural-layout{grid-template-columns:minmax(145px,1fr) minmax(0,3fr) minmax(145px,1fr);gap:10px}.reference-console .flow-column{gap:8px}
+.reference-console .flow-channel{min-height:74px;padding:8px 6px;border-bottom-color:#d9e0e8}.reference-console .flow-channel strong{font-size:25px}.reference-console .flow-channel small{font-size:8px}.reference-console .flow-channel span:not(.flow-port){font-size:8px}.reference-console .flow-channel svg{width:55px}
+.reference-console .brain-process-label{font-size:10px;top:8px;border-radius:3px;background:#ffffffcc;left:22%;right:22%;padding:5px;border-color:#d9e0e8}
+.reference-console .neural-footer{padding-top:6px;gap:12px;font-size:8px}.reference-console .neural-footer small{font-size:8px}.reference-console .neural-footer i{width:4px;height:4px}
+.reference-console .process-stream{grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 8px}.reference-console .process-stream article{padding:7px 10px;border-radius:2px;border-color:#d9e0e8;background:#ffffffb0}.reference-console .process-stream article>span{font-size:7px;letter-spacing:.1em}.reference-console .process-stream p{min-height:28px;font-size:10px;line-height:1.5;margin-top:5px;max-height:42px;overflow:auto}.reference-console .process-core{gap:5px}.reference-console .process-core strong{font-size:13px}.reference-console .process-core small{font-size:8px}
+.console-signal-strip{overflow:hidden;border:1px solid var(--console-border);padding:5px 0;margin:7px 0;color:#566171;background:#ffffff;font:8px Consolas,monospace;letter-spacing:.1em;pointer-events:none}.console-signal-strip>div{width:max-content;white-space:nowrap;animation:console-ticker 32s linear infinite}.console-signal-strip b{color:var(--console-accent);padding:0 22px}
+.console-lower-deck{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-bottom:9px;align-items:start}
+.console-lower-deck .people-summary{margin:0}.console-lower-deck .dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.console-lower-deck .dash-bottom>:last-child{grid-column:1/-1}
+.console-lower-deck .people-summary>header h2{font-size:12px}.console-lower-deck .summary-top{gap:6px}.console-lower-deck .summary-top p{font-size:8px;margin-bottom:7px}.console-lower-deck .summary-top>span{font-size:7px;margin-bottom:6px}
+.console-lower-deck .people-tools{gap:8px;margin:6px 0 9px}.console-lower-deck .people-tools button{font-size:9px;min-height:27px;padding:5px 7px}.console-lower-deck .people-tools input{font-size:10px;padding:6px}.console-lower-deck .people-tools label{font-size:8px;max-width:180px}.console-lower-deck .people-table-wrap{max-height:240px}.console-lower-deck .people-caption{font-size:8px;padding-bottom:6px}
+.console-lower-deck .people-summary table{min-width:580px;font-size:10px}.console-lower-deck .people-summary thead th{font-size:9px;padding:8px}.console-lower-deck .people-summary tbody td,.console-lower-deck .people-summary tbody th{padding:9px 8px}.console-lower-deck .people-summary tbody code{font-size:8px}.console-lower-deck .people-ot-cell strong{font-size:16px}.console-lower-deck .people-number{font-size:12px}.console-lower-deck .people-ot-cell{min-width:120px}.console-lower-deck .people-summary>footer{margin-top:8px}.console-lower-deck .people-summary>footer p{font-size:8px}
+.console-lower-deck .class-chart{min-height:115px;gap:10px}.console-lower-deck .class-donut{width:95px;height:95px;flex:0 0 95px}.console-lower-deck .class-donut>div{inset:12px}.console-lower-deck .class-chart p{font-size:9px;margin:7px 0}.console-lower-deck .dash-chart{height:120px}.console-lower-deck .dash-chart svg{height:95px}.console-lower-deck .dash-log{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.console-lower-deck .dash-log li{font-size:8px;padding:6px 0;grid-template-columns:43px 1fr auto}.console-lower-deck .dash-log li:last-child{display:none}
+.reference-console .interpretation-panel{margin-bottom:8px}.reference-console .explanation-steps{gap:8px}.reference-console .explanation-card{padding:12px}.reference-console .dash-narrative{font-size:11px}.reference-console .explanation-toolbar{gap:8px}
+@keyframes console-ticker{to{transform:translateX(-50%)}}
+@media(min-width:1800px){.reference-console .neural-panel .intro{height:370px}}
+@media(max-width:1200px){.console-kpi-deck{grid-template-columns:1fr}.reference-console .neural-panel .intro{height:340px}.console-lower-deck{grid-template-columns:1fr}.console-lower-deck .dash-bottom{grid-template-columns:1fr 1fr 1fr}.console-lower-deck .dash-bottom>:last-child{grid-column:auto}.console-lower-deck .dash-log{grid-template-columns:1fr}.console-lower-deck .dash-log li:last-child{display:grid}}
+@media(max-width:700px){.reference-console{padding:10px}.reference-console .dash-topline h1{font-size:20px}.reference-console .dash-toolbar{max-width:none;justify-content:start}.console-view-switch{flex-wrap:wrap}.console-view-switch button{font-size:9px;padding:8px}.console-view-switch>span{flex-basis:100%;font-size:8px;margin:4px 0 0}.reference-console .dash-statusbar{flex-wrap:wrap}.console-kpi-deck .dash-metrics,.console-kpi-deck .people-kpis{grid-template-columns:1fr 1fr}.reference-console .dash-upper{grid-template-columns:1fr}.reference-console .dash-upper>:last-child{grid-column:auto}.reference-console .neural-layout{grid-template-columns:minmax(0,1fr)}.reference-console .neural-panel .intro{height:310px}.reference-console .flow-column{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.reference-console .flow-channel{min-height:70px;padding:7px 3px}.reference-console .flow-channel svg{display:none}.reference-console .flow-channel small{font-size:7px}.reference-console .flow-channel strong{font-size:24px}.reference-console .flow-channel span:not(.flow-port){font-size:7px}.reference-console .brain-process-label{left:10%;right:10%}.reference-console .process-stream{grid-template-columns:1fr}.reference-console .process-stream p{max-height:70px}.reference-console .neural-footer{flex-wrap:wrap}.console-lower-deck .dash-bottom{grid-template-columns:1fr}.console-lower-deck .people-tools label{max-width:none}.console-lower-deck .dash-log{grid-template-columns:1fr}.reference-console .metric-bars{position:static;opacity:.5}.console-lower-deck .people-summary table{min-width:580px}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion-policy='full']) .console-signal-strip>div{animation:none}}
+.console-view-switch>.terminal-name{margin-left:0;color:#806000;padding:6px 10px}
+
+/* Larger type for the primary navigation and dashboard controls. */
+body>.nav .nav-item,body:has(#control-dashboard.reference-console:not([hidden]))>.nav .nav-item{font-size:16px;padding:10px 16px;line-height:1.5}
+body:has(#control-dashboard.reference-console:not([hidden]))>.nav{min-height:48px;display:flex;flex-wrap:wrap;gap:4px}
+body:has(#control-dashboard.reference-console:not([hidden]))>.header{height:auto;min-height:52px}
+body>.header h1{font-size:17px}
+.reference-console .dash-toolbar{gap:12px;flex-wrap:wrap}
+.reference-console .dash-toolbar label{font-size:14px;gap:8px;white-space:nowrap}
+.reference-console .dash-toolbar select{font-size:14px;min-height:40px;padding:8px;max-width:100%}
+.reference-console .dash-toolbar button{font-size:14px;padding:9px 13px;min-height:40px}
+.reference-console #dash-clock{font-size:16px}
+@media(max-width:700px){body>.nav .nav-item,body:has(#control-dashboard.reference-console:not([hidden]))>.nav .nav-item{font-size:15px;padding:9px 12px}.reference-console .dash-toolbar label{flex-wrap:wrap;min-width:0}.reference-console .dash-toolbar select{min-width:0}}
+
+/* Tablet controls wrap before crowding the dashboard title. */
+@media(max-width:1100px){
+.reference-console .dash-topline{display:block}
+.reference-console .dash-toolbar{max-width:none;justify-content:flex-start;margin-top:16px}
+.reference-console .dash-toolbar label{flex:1 1 200px}
+.reference-console .dash-toolbar select{flex:1;min-width:0}
+.reference-console #dash-clock{flex-basis:100%;text-align:left}
+}
+/* Touch layout: readable labels, full-width controls and local table scrolling. */
+@media(max-width:700px){
+body>.header{flex-wrap:wrap;gap:10px;padding:12px 16px;height:auto;min-height:60px}
+body>.header h1{font-size:14px;letter-spacing:.06em}
+body>.nav{display:flex;flex-wrap:wrap;height:auto}
+.reference-console{padding:16px 12px 24px;min-width:0}
+.reference-console .dash-topline h1{font-size:24px}
+.reference-console .dash-topline p{font-size:12px;line-height:1.6}
+.reference-console .dash-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.reference-console .dash-toolbar label{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:14px}
+.reference-console .dash-toolbar select{width:100%;font-size:16px;min-height:44px}
+.reference-console .dash-toolbar button{min-height:44px;font-size:15px}
+.reference-console #dash-clock{grid-row:1;font-size:15px}
+.reference-console .dash-panel,.console-lower-deck,.console-lower-deck>*{min-width:0}
+.reference-console .dash-panel h2{font-size:14px;line-height:1.5}
+.reference-console .metric-label{font-size:13px}
+.reference-console .dash-metrics small{font-size:11px;line-height:1.5}
+.reference-console .dash-live-summary{font-size:12px;line-height:1.7}
+.console-lower-deck .people-tools{display:flex;flex-wrap:wrap}
+.console-lower-deck .people-tools label{flex:1 1 100%;font-size:13px}
+.console-lower-deck .people-tools input{font-size:16px;width:100%;min-height:44px}
+.console-lower-deck .people-tools button{font-size:13px;min-height:44px;padding:10px}
+.console-lower-deck .people-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.console-lower-deck .people-summary table{font-size:13px}
+.console-lower-deck .people-summary thead th{font-size:12px}
+.reference-console .explanation-toolbar{display:flex;flex-direction:column;align-items:stretch}
+.reference-console .explanation-toolbar label:first-child{min-width:0;flex-basis:auto}
+.reference-console .explanation-toolbar select{max-width:100%;font-size:16px;min-height:44px}
+.reference-console .explanation-toolbar button{font-size:13px;min-height:44px}
+}
+
+/* Reflow employee totals as individual cards on phones. */
+@media(max-width:700px){
+.console-lower-deck .people-table-wrap{max-height:none;overflow:visible}
+.console-lower-deck .people-summary table{display:block;min-width:0;width:100%;border-collapse:separate}
+.console-lower-deck .people-summary caption{display:block;width:100%;text-align:left;font-size:12px;line-height:1.6}
+.console-lower-deck .people-summary thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.console-lower-deck .people-summary tbody{display:grid;gap:12px;width:100%}
+.console-lower-deck .people-summary tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:16px;border:1px solid #d9e0e8;border-radius:12px;background:#ffffff;animation:none}
+.console-lower-deck .people-summary tbody td,.console-lower-deck .people-summary tbody th{display:block;padding:0;max-width:none;min-width:0;border:0;background:transparent;text-align:left;font-size:15px;line-height:1.5}
+.console-lower-deck .people-summary tbody th{grid-column:1/-1;grid-row:1;font-family:'Segoe UI',sans-serif;font-size:18px;font-weight:600;color:#202632}
+.console-lower-deck .people-summary tbody td:nth-child(1){grid-column:1/3;grid-row:2}
+.console-lower-deck .people-summary tbody td:nth-child(3){grid-column:3;grid-row:2;align-self:end}
+.console-lower-deck .people-summary tbody td:nth-child(n+4){border-top:1px solid #d9e0e8;padding-top:12px}
+.console-lower-deck .people-summary tbody td::before{content:attr(data-label);display:block;color:#566171;font:11px/1.5 'Segoe UI',sans-serif;margin-bottom:6px}
+.console-lower-deck .people-summary tbody td:nth-child(3)::before{display:none}
+.console-lower-deck .people-summary tbody code{font-size:12px;overflow-wrap:anywhere}
+.console-lower-deck .people-group{font-size:11px;padding:4px 7px;white-space:normal}
+.console-lower-deck .people-ot-cell{min-width:0}
+.console-lower-deck .people-ot-cell strong{font-size:20px}
+.console-lower-deck .people-ot-track{display:none}
+.console-lower-deck .people-summary tbody .people-empty{grid-column:1/-1;height:auto;padding:16px 0;font-size:14px;text-align:center!important}
+.console-lower-deck .people-summary tbody .people-empty::before{display:none}
+}
+
+/* Compact phone roster: two lines per person, bounded list height. */
+@media(max-width:700px){
+.console-lower-deck .people-table-wrap{max-height:420px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+.console-lower-deck .people-summary tbody{gap:0}
+.console-lower-deck .people-summary tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;padding:12px 8px;border:0;border-bottom:1px solid #d9e0e8;border-radius:0;background:transparent}
+.console-lower-deck .people-summary tbody th{grid-column:1/3;grid-row:1;font-size:15px;align-self:center;line-height:1.4}
+.console-lower-deck .people-summary tbody td:nth-child(1){display:none}
+.console-lower-deck .people-summary tbody td:nth-child(3){grid-row:1;grid-column:3;justify-self:end;align-self:center}
+.console-lower-deck .people-summary tbody td:nth-child(n+4){display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 5px;border:0;padding:0;font-size:14px;line-height:1.5}
+.console-lower-deck .people-summary tbody td:nth-child(n+4)::before{font-size:11px;margin:0}
+.console-lower-deck .people-summary tbody td:nth-child(4)::before{content:'OT (ph)'}
+.console-lower-deck .people-summary tbody td:nth-child(5)::before{content:'Ngh\1ec9'}
+.console-lower-deck .people-summary tbody td:nth-child(6)::before{content:'S\1ef1 ki\1ec7n'}
+.console-lower-deck .people-ot-cell strong{font-size:15px}
+.console-lower-deck .people-group{font-size:10px;padding:3px 6px}
+.console-lower-deck .people-summary tbody .people-empty{display:block;grid-column:1/-1}
+}
+
+/* Give analytics a shared row and employee totals the full available width. */
+.console-lower-deck{grid-template-columns:minmax(0,1fr);gap:12px}
+.console-lower-deck>.dash-bottom{order:-1;min-width:0;margin:0}
+.console-lower-deck>.people-summary{min-width:0;width:100%}
+@media(min-width:701px){
+.console-lower-deck>.dash-bottom{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.console-lower-deck>.dash-bottom>:last-child{grid-column:auto}
+.console-lower-deck .dash-log{grid-template-columns:1fr}
+.console-lower-deck .people-table-wrap{max-height:360px}
+}
+@media(min-width:701px) and (max-width:1000px){
+.console-lower-deck>.dash-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+.console-lower-deck>.dash-bottom>:last-child{grid-column:1/-1}
+}
+
+/* Compact desktop summary: keep analytics beside the roster, not above it. */
+@media(min-width:1101px){
+.console-lower-deck{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.console-lower-deck>.dash-bottom{order:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.console-lower-deck>.dash-bottom>:last-child{grid-column:1/-1}
+.console-lower-deck .people-tools{justify-content:flex-start;align-items:center;gap:10px;margin:8px 0}
+.console-lower-deck .people-tools label{display:flex;align-items:center;gap:8px;max-width:260px;min-width:0}
+.console-lower-deck .people-tools input{min-width:0}
+.console-lower-deck .people-file-tools{margin:6px 0 8px}
+.console-lower-deck .people-table-wrap{max-height:210px}
+.console-lower-deck .people-caption{padding-bottom:6px}
+.console-lower-deck .class-chart{min-height:100px;gap:8px}
+.console-lower-deck .class-donut{width:82px;height:82px;flex-basis:82px}
+.console-lower-deck .dash-chart{height:100px}
+.console-lower-deck .dash-chart svg{height:78px}
+.console-lower-deck .dash-log{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.console-lower-deck .dash-log li{min-width:0;grid-template-columns:42px minmax(0,1fr) auto}
+}

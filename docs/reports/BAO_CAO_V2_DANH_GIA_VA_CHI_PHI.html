@@ -1,0 +1,399 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AttendSift AI — Báo cáo kết quả, đánh giá và chi phí V2</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#edf0f3;color:#26353d;font:13px/1.65 Arial,sans-serif}
+.report-page{position:relative;width:210mm;height:297mm;margin:20px auto;background:white;padding:15mm 17mm 20mm;break-after:page;overflow:hidden;border-top:5px solid #ffcc00}
+.page-header{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #dce2e6;font-size:8px;letter-spacing:1.2px;color:#5c6d74;margin-bottom:22px}
+h1{font:700 27px/1.25 Arial,sans-serif;letter-spacing:normal;margin:0 0 18px;color:#22383f}h2{font:700 15px/1.5 Arial,sans-serif;margin:19px 0 9px;color:#3d5962}
+p{margin:0 0 12px}p:last-of-type{margin-bottom:0}table{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0;font-size:11px;line-height:1.6}
+th{text-align:left;font-weight:700;background:#eef2f3;padding:9px 10px;border-bottom:1px solid #bccad0;color:#304f5b}td{vertical-align:top;padding:9px 10px;border-bottom:1px solid #dfe5e7;overflow-wrap:anywhere}tr:nth-child(even) td{background:#fafbfc}td:first-child,th:first-child{width:26%}
+ol,ul{padding-left:21px;margin:12px 0}li{margin:9px 0}code{font:11px Consolas,monospace}a{color:#2e6476;text-decoration:none}strong{font-weight:700}
+.page-footer{position:absolute;bottom:10mm;left:17mm;right:17mm;border-top:1px solid #dfe5e7;display:flex;justify-content:space-between;padding-top:9px;font-size:8px;color:#657780;letter-spacing:.4px}
+.opening h1{font-size:32px}.opening>p:first-of-type{font-weight:700;letter-spacing:.4px;color:#806000}
+.costs>p:first-of-type,.budget>p:first-of-type{border-left:4px solid #d1b054;background:#fff7d9;padding:13px 15px;font-size:12px;color:#695216}
+.budget-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0 18px}.budget-summary article{background:#fffdf6;border:1px solid #e3dcc5;border-radius:8px;padding:13px}.budget-summary small{display:block;font-size:10px;color:#65716d}.budget-summary strong{display:block;font-size:21px;color:#806000;margin-top:5px}.budget-summary span{font-size:10px;color:#65716d}
+.priorities table td:first-child,.priorities table th:first-child{width:7%}.priorities table{font-size:10.5px}.references table{font-size:10.5px}.references td:first-child,.references th:first-child{width:9%}
+.print-button{position:fixed;bottom:20px;right:20px;padding:13px 20px;background:#ffcc00;border:1px solid #a88d00;border-radius:8px;font-weight:700;cursor:pointer}
+@media print{body{background:#fff}.report-page{margin:0}.report-page:last-of-type{break-after:auto}.print-button{display:none}}
+@media screen and (max-width:820px){.report-page{margin:12px}body{overflow-x:auto}}
+</style></head><body><section id="page-1" class="report-page opening"><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>Báo cáo kết quả thực hiện và hoàn thiện V2</h1>
+<p><strong>HỆ THỐNG CHẤM CÔNG CHATWORK · ATTENDSIFT AI</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người thực hiện</td>
+<td>Đặng Gia Khánh · Bộ phận AI</td>
+</tr>
+<tr>
+<td>Ngày lập bản chỉnh lý</td>
+<td>22/10/2026</td>
+</tr>
+<tr>
+<td>Phạm vi kết quả đối chiếu</td>
+<td>Mã nguồn và bằng chứng kỹ thuật đến 21/10/2026</td>
+</tr>
+<tr>
+<td>Tài liệu gốc</td>
+<td>Báo cáo kết quả và nâng cấp V2, 03 trang, ngày 21/10/2026</td>
+</tr>
+<tr>
+<td>Trạng thái sản phẩm</td>
+<td>Bản đầu đã có nhóm chức năng chính; đang sửa đổi và hoàn thiện V2</td>
+</tr>
+</tbody>
+</table>
+<h2>Tóm tắt dành cho quản lý</h2>
+<p>AttendSift AI đã hình thành sản phẩm hỗ trợ tổng hợp chấm công từ Chatwork, gồm Windows Local và website Cloud. Hệ thống lưu tin nguồn, trích xuất sự kiện bằng AI, đối chiếu người–ngày–thời lượng, cho phép rà soát và xuất Excel 5 sheet. Đây là <strong>báo cáo công việc đã thực hiện và phần cần hoàn thiện</strong>, không phải đề xuất khởi công một hệ thống mới.</p>
+<p><strong>Kết quả kỹ thuật:</strong> bản sửa nghiệp vụ ngày 21/10/2026 có báo cáo 542 kiểm thử đạt, 1 kiểm thử cần PostgreSQL được bỏ qua. EXE tương ứng đã kiểm tra runtime, WebView2 và giao diện ở các kích thước đã ghi nhận. Các số liệu này có phạm vi cụ thể, không chứng minh độ chính xác AI trên toàn bộ dữ liệu nhân sự.</p>
+<p><strong>Mức sẵn sàng:</strong> có cơ sở tổ chức dùng thử có kiểm soát; chưa có đủ bằng chứng để khẳng định đã được Nhân sự nghiệm thu, tiết kiệm bao nhiêu thời gian hoặc được phép dùng chốt công chính thức.</p>
+<p><strong>Nguồn lực và chi tiêu:</strong> giữ số liệu từ ảnh chi phí người thực hiện đã cung cấp: quyền công cụ từ tài nguyên công ty, Gemini miễn phí 0 VNĐ, dự phòng API 500.000 VNĐ, hạ tầng online tối đa 1.800.000 VNĐ. Tổng trần tham khảo 3.000.000 VNĐ; 700.000 VNĐ chưa phân bổ. Ảnh là bảng đề xuất, chưa đủ xác định tổng tiền đã thanh toán.</p>
+<p><strong>Đề nghị:</strong> ghi nhận sản phẩm đã phát triển; thống nhất đầu mối Nhân sự, tập dữ liệu được phép dùng, môi trường chính và tiêu chí nghiệm thu. Chỉ giải ngân theo hạng mục thực sự cần, tận dụng quyền truy cập và hạ tầng hiện có.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>01 / 08</span></footer></section><section id="page-2" class="report-page "><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>01 · Kết quả đã có và bằng chứng</h1>
+<h2>Những đầu ra có thể chỉ ra cụ thể</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm công việc</th>
+<th>Kết quả được đối chiếu</th>
+<th>Căn cứ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thu thập nguồn</td>
+<td>Đồng bộ theo phòng; lưu Message ID, nội dung, hash và phiên bản khi tin sửa</td>
+<td>Dịch vụ đồng bộ; schema Local / Cloud</td>
+</tr>
+<tr>
+<td>Nhân sự</td>
+<td>Registry có ID, họ tên, tên thường dùng, trạng thái và revision; chặn tạo phiên khi chưa thiết lập</td>
+<td>Employee registry; bản sửa phân loại</td>
+</tr>
+<tr>
+<td>Phân tích</td>
+<td>Snapshot kỳ công; AI theo lô; checkpoint; đối chiếu người, ngày, thời lượng và trùng lặp</td>
+<td>Export service; reconciliation; validation</td>
+</tr>
+<tr>
+<td>Rà soát / xuất</td>
+<td>Giữ riêng dòng nghi vấn, hỗ trợ sửa / xác nhận / loại; xuất Excel 5 sheet</td>
+<td>Luồng review; Excel export</td>
+</tr>
+<tr>
+<td>Trải nghiệm</td>
+<td>Giao diện sáng, điều hướng ba bước, bảng tổng theo workbook, 3D minh họa</td>
+<td>Kiểm tra trình duyệt Local và Cloud</td>
+</tr>
+<tr>
+<td>Phân phối / bảo vệ</td>
+<td>EXE sạch; Cloud xác thực và quản lý khóa ở backend; hai kho dữ liệu độc lập</td>
+<td>Báo cáo đóng gói; tài liệu vận hành</td>
+</tr>
+</tbody>
+</table>
+<h2>Các thay đổi V2 có căn cứ ngày 21/10</h2>
+<p>Đã có sửa nhận ngày làm từ tiêu đề <code>Team ...: 20/10</code>, giới hạn nhãn CTV theo từng người, kiểm tra OT trùng và chặn danh sách chính thức chưa được thiết lập. Có thao tác xuất danh sách để chuyển máy; các sửa đổi giao diện và tài liệu được ghi riêng. Không suy ra rằng mọi môi trường đang chạy đều đã nhận các thay đổi này.</p>
+<table>
+<thead>
+<tr>
+<th>Bằng chứng kỹ thuật</th>
+<th>Phạm vi đúng của kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>542 đạt, 1 bỏ qua</td>
+<td>Bộ kiểm thử nguồn ghi ngày 21/10; không phải tỷ lệ chính xác chấm công</td>
+</tr>
+<tr>
+<td>EXE runtime / WebView2 đạt</td>
+<td>Áp dụng đúng EXE có SHA256 trong báo cáo đóng gói</td>
+</tr>
+<tr>
+<td>Responsive Local / Cloud</td>
+<td>Các kích thước và kịch bản đã ghi; không phải mọi thiết bị</td>
+</tr>
+<tr>
+<td>Commit giao diện và font</td>
+<td>Bản nguồn đã lưu; chưa là chứng cứ website production đã triển khai</td>
+</tr>
+</tbody>
+</table>
+<p>Ngày bắt đầu công tác 14/09/2026 là thông tin người thực hiện cung cấp trong báo cáo gốc. Các mốc 06/10 và 21/10 là mốc tài liệu / bằng chứng; không tự chuyển thành ngày phát hành hay nghiệm thu. Chi tiết hệ thống nằm trong đề án kỹ thuật 13 trang đi kèm hồ sơ. [N1–N4]</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>02 / 08</span></footer></section><section id="page-3" class="report-page "><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>02 · Đánh giá thực tế và tồn tại</h1>
+<h2>Nhận định tổng thể</h2>
+<p>Sản phẩm có đầu ra và bằng chứng kiểm tra đủ để tiếp tục đánh giá trong môi trường được kiểm soát. Điểm mạnh là truy vết nguồn, tách kết quả nghi vấn và giữ người phụ trách trong vòng phê duyệt. Phần chưa được chứng minh nằm ở <strong>chất lượng trên tập dữ liệu thật, độ đầy đủ lịch sử, phục hồi và hiệu quả chi phí</strong>; không thể lấp bằng số lượng test hoặc hình thức giao diện.</p>
+<table>
+<thead>
+<tr>
+<th>Vấn đề cần kiểm chứng</th>
+<th>Tác động thực tế</th>
+<th>Cách kiểm tra / điều kiện dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên trùng / tên thường gọi</td>
+<td>Có thể gán nhầm công giữa hai nhân viên</td>
+<td>Nhân sự xác nhận đúng ID; cùng ngày chưa đủ xác định người</td>
+</tr>
+<tr>
+<td>Tin báo nhiều ngày, nhiều người</td>
+<td>Có thể dùng ngày gửi hoặc lan nhãn CTV sai người</td>
+<td>Đối chiếu từng người, từng tiêu đề ngày và từng dòng</td>
+</tr>
+<tr>
+<td>Khoảng trống lịch sử</td>
+<td>Bảng đủ hình thức nhưng thiếu tin</td>
+<td>Kiểm tra nguồn; endpoint Chatwork chỉ trả tối đa 100 tin mỗi lần</td>
+</tr>
+<tr>
+<td>AI trả sai / lỗi quota</td>
+<td>Tăng thời gian sửa, có thể thiếu sự kiện</td>
+<td>Đo sai lệch; giữ checkpoint / lỗi; không coi kết quả thô là công đã duyệt</td>
+</tr>
+<tr>
+<td>Local và Cloud độc lập</td>
+<td>Danh sách và kết quả có thể khác nhau</td>
+<td>Chọn môi trường chính; ghi quy trình chuyển danh sách và tạo phiên mới</td>
+</tr>
+<tr>
+<td>Dữ liệu nhân sự gửi API</td>
+<td>Dữ liệu có thể rời máy / máy chủ</td>
+<td>Duyệt nhà cung cấp và điều kiện dữ liệu trước dùng thật</td>
+</tr>
+</tbody>
+</table>
+<h2>Các giới hạn cần nói rõ với người sử dụng</h2>
+<p>Đồng bộ bù không bảo đảm lấy lại mọi tin vượt cửa sổ API. Thay danh sách hoặc sửa logic không tự sửa báo cáo cũ. Hoạt ảnh 3D là minh họa; không thể hiện suy nghĩ hoặc chứng nhận độ đúng của mô hình. Mã giao diện trình duyệt vẫn có thể xem; backend và kiểm soát truy cập mới là ranh giới bảo vệ xử lý / khóa.</p>
+<p>Cloud có chính sách dọn dữ liệu 3 tháng lịch; không mặc định đã có sao lưu trước khi xóa. Cần nghiệm thu khôi phục và lưu báo cáo cần giữ. Dòng chưa xác minh, bản tạm và kết quả chưa được Nhân sự duyệt chưa nên dùng để chốt công. [N3, N5, S3]</p>
+<p><strong>Kết luận đánh giá:</strong> chức năng đã phát triển cần được ghi nhận; quyết định dùng chính thức cần thêm bằng chứng vận hành và xác nhận của đơn vị sử dụng.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>03 / 08</span></footer></section><section id="page-4" class="report-page costs"><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>03 · Chi tiêu và nguồn lực hiện tại</h1>
+<p><strong>CĂN CỨ: ẢNH CHI PHÍ ĐÃ ĐƯỢC NGƯỜI THỰC HIỆN CUNG CẤP</strong></p>
+<p>Phần này giữ đúng số tiền và điều kiện trong ảnh, đồng thời làm rõ đâu là nguồn lực sẵn có, đâu là khoản dự phòng. Không quy đổi bảng đề xuất thành hóa đơn đã thanh toán.</p>
+<table>
+<thead>
+<tr>
+<th>Khoản mục trong ảnh</th>
+<th>Số tiền / nguồn lực</th>
+<th>Cách ghi nhận trong báo cáo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quyền ChatGPT Pro · 03 tháng</td>
+<td>Bố trí từ tài nguyên công ty hiện có</td>
+<td>Ảnh chưa ghi số tiền. Không tự cộng giá mua mới hoặc coi là khoản cá nhân đã ứng</td>
+</tr>
+<tr>
+<td>Gemini API · hiện dùng free</td>
+<td>0 VNĐ theo ảnh</td>
+<td>Mô tả phương án miễn phí trong phát triển / kiểm thử; không đại diện tổng chi phí dự án</td>
+</tr>
+<tr>
+<td>Gemini API · dự phòng trả phí</td>
+<td>Tối đa 500.000 VNĐ</td>
+<td>Khoản dự phòng cho pilot 03 tháng, chỉ kích hoạt khi có nhu cầu và được duyệt</td>
+</tr>
+<tr>
+<td>VPS · tối đa</td>
+<td>1.800.000 VNĐ / 12 tháng</td>
+<td>Dự toán online; ảnh dự kiến kích hoạt tháng 2–3 nếu triển khai online</td>
+</tr>
+<tr>
+<td>Tổng trần pilot</td>
+<td>3.000.000 VNĐ</td>
+<td>Hạn mức tham khảo, không phải số tiền phải chi ngay</td>
+</tr>
+</tbody>
+</table>
+<h2>Tổng hợp đúng bản chất</h2>
+<p>Hai hạng mục đã có mức tiền dự kiến là <strong>500.000 + 1.800.000 = 2.300.000 VNĐ</strong>. Phần còn lại <strong>700.000 VNĐ chưa phân bổ</strong>, được giữ trong trần tham khảo; không gán thêm một dịch vụ chưa được nêu.</p>
+<p>Ảnh chưa thể hiện chứng từ, ngày trả, người trả hoặc số tiền thực trả của từng khoản. Vì vậy, <strong>tổng thực chi và khoản cá nhân cần hoàn ứng chưa xác định từ tài liệu hiện có</strong>; không ghi là 0 đồng, 2,3 triệu hoặc 3 triệu. Được cấp quyền dùng công cụ cũng chưa chứng minh chi phí mua công cụ mới phát sinh riêng cho dự án.</p>
+<h2>Theo dõi khi phát sinh thanh toán</h2>
+<p>Mỗi khoản bổ sung cần có: nội dung, kỳ sử dụng, ngày trả, người / đơn vị trả, số tiền gốc, số VNĐ thực trả, phần phân bổ cho dự án và chứng từ. Khoản cá nhân đã ứng được ghi riêng với công ty thanh toán trực tiếp; hoàn ứng không tính thêm một lần vào tổng chi phí. Tài nguyên dùng chung cần có căn cứ phân bổ, không tính trọn cho dự án này.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>04 / 08</span></footer></section><section id="page-5" class="report-page budget"><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>04 · Dự toán và nguyên tắc giải ngân</h1>
+<p><strong>2.300.000 VNĐ CÓ HẠNG MỤC · 700.000 VNĐ CHƯA PHÂN BỔ</strong></p>
+<div class="budget-summary"><article><small>API dự phòng</small><strong>500.000</strong><span>VNĐ · pilot 03 tháng</span></article><article><small>VPS nếu cần online</small><strong>1.800.000</strong><span>VNĐ · gói 12 tháng</span></article><article><small>Chưa phân bổ</small><strong>700.000</strong><span>VNĐ · chưa giải ngân</span></article></div><h2>Chọn phương án theo nhu cầu thực tế</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Phần dự toán đã có căn cứ</th>
+<th>Điều kiện và khoản còn phải làm rõ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Tiếp tục Local</td>
+<td>Dự phòng API tối đa 500.000 VNĐ; chưa kích hoạt VPS</td>
+<td>Dùng máy và quyền công cụ hiện có; ghi nhận công sức, sao lưu và khoản khác nếu phát sinh</td>
+</tr>
+<tr>
+<td>B · Online trên hạ tầng công ty</td>
+<td>API tối đa 500.000 VNĐ; hạ tầng dùng lại nếu phù hợp</td>
+<td>Kiểm tra quyền dùng, bảo mật, tài nguyên và chi phí nội bộ; không mặc định hosting bằng 0</td>
+</tr>
+<tr>
+<td>C · Cần mua VPS mới</td>
+<td>API 500.000 + VPS 1.800.000 = 2.300.000 VNĐ</td>
+<td>Cần báo giá, phạm vi, thuế / phí; VPS là gói 12 tháng, không phải giá 03 tháng</td>
+</tr>
+</tbody>
+</table>
+<p>Các số trên là phần dự toán trong ảnh, không phải tổng chi phí sở hữu đã được tính đủ. Nếu có thêm chi phí công cụ, domain, database, sao lưu hoặc vận hành, phải ghi bổ sung và xét lại trần; không âm thầm lấy 700.000 VNĐ bù mọi khoản phát sinh.</p>
+<h2>Điểm duyệt chi</h2>
+<ol>
+<li><strong>API:</strong> xác định model / dịch vụ được phép dùng, mục đích, hạn mức và người theo dõi. Cảnh báo khi gần hạn mức; trước khi vượt mức phải có quyết định bổ sung. Đây là quy trình đề nghị, chưa khẳng định ứng dụng có cơ chế chặn tiền tự động.</li>
+<li><strong>Hạ tầng:</strong> chỉ mua sau khi chọn online và xác nhận hạ tầng hiện có không đáp ứng. Đối chiếu hosting, database, sao lưu và kỳ thanh toán; không tự mua song song VPS và gói hosting khác.</li>
+<li><strong>700.000 VNĐ còn lại:</strong> chưa giải ngân khi chưa có hạng mục, lý do và phê duyệt. Không cộng lần nữa ngoài trần 3.000.000 VNĐ.</li>
+</ol>
+<h2>Điều kiện dịch vụ cần cân nhắc</h2>
+<p>Theo điều khoản Gemini, Unpaid Services không phù hợp để gửi thông tin cá nhân, nhạy cảm hoặc bí mật; phương án free chỉ nên dùng dữ liệu giả lập / đã loại thông tin riêng theo điều kiện được chấp thuận. Dữ liệu nhân sự thật cần nhà cung cấp và chế độ xử lý được công ty duyệt, không chờ hết quota mới xét bảo vệ dữ liệu. Vercel Hobby dành cho sử dụng cá nhân phi thương mại; cần kiểm tra gói phù hợp nếu vận hành cho công ty. [S4–S6]</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>05 / 08</span></footer></section><section id="page-6" class="report-page priorities"><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>05 · Ưu tiên hoàn thiện V2</h1>
+<h2>Phân biệt phần đã sửa với phần cần nghiệm thu</h2>
+<p>Các sửa ngày làm, phạm vi CTV theo người, OT trùng và chặn registry trống đã có bằng chứng kỹ thuật. Bước tiếp theo là chứng minh các thay đổi hoạt động đúng trên tập kiểm tra được Nhân sự chấp thuận và trong môi trường được chọn; không báo cáo lại toàn bộ như chức năng mới chưa từng làm.</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Đầu việc tiếp theo</th>
+<th>Chủ trì / phối hợp đề nghị</th>
+<th>Điều kiện hoàn thành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Chốt danh sách chính thức, hai người trùng tên, phạm vi dữ liệu gửi AI</td>
+<td>Nhân sự + kỹ thuật</td>
+<td>Danh sách và quy tắc nhận diện được xác nhận</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Tập đối chiếu người–ngày–loại–thời lượng</td>
+<td>Nhân sự lập chuẩn, kỹ thuật chạy đối chiếu</td>
+<td>Có đáp án chuẩn, sai lệch và kết quả sửa</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Kiểm tra nguồn thiếu, nhãn CTV, cộng trùng</td>
+<td>Kỹ thuật + người duyệt</td>
+<td>Không đưa dòng thiếu căn cứ trong tập nghiệm thu vào tổng công</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Mất mạng, quota, tiếp tục phiên, bỏ lỡ lịch</td>
+<td>Kỹ thuật</td>
+<td>Có log và kết quả từng tình huống; nhận biết phần không phục hồi được</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Chuyển máy, sao lưu / khôi phục, giữ báo cáo</td>
+<td>Kỹ thuật + người vận hành</td>
+<td>Khôi phục thử thành công ở môi trường riêng</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Usage API, chi phí và thời gian review</td>
+<td>Người theo dõi chi phí + Nhân sự</td>
+<td>Có bảng ghi nhận theo phiên và theo kỳ</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Tinh chỉnh trải nghiệm theo phản hồi</td>
+<td>Kỹ thuật + người dùng</td>
+<td>Giảm bước thừa; giữ truy vết và quyền phê duyệt</td>
+</tr>
+</tbody>
+</table>
+<h2>Ba mốc thực hiện đề nghị</h2>
+<p><strong>Mốc A · Chuẩn bị:</strong> phân công đầu mối, chọn Local hoặc Cloud, chốt tập mẫu và ngân sách. <strong>Mốc B · Chạy song song:</strong> đối chiếu với cách chấm hiện tại, ghi sai lệch và thời gian sửa; chưa bỏ quy trình cũ. <strong>Mốc C · Đánh giá:</strong> kiểm tra phục hồi, chi phí, tồn đọng; lập biên bản tiếp tục / điều chỉnh / dừng.</p>
+<p>Lịch cụ thể bắt đầu khi quản lý chấp thuận phạm vi và các bên bố trí được dữ liệu / thời gian. Chưa có căn cứ ấn định ngày nghiệm thu hoặc cam kết thời lượng cho người chưa được phân công. Mô hình pilot 03 tháng trong đề án là khung tham khảo, không phải bằng chứng 03 tháng đã diễn ra.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>06 / 08</span></footer></section><section id="page-7" class="report-page "><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>06 · Đo kết quả và đề nghị quản lý</h1>
+<h2>Bộ chỉ tiêu gắn với giá trị sử dụng</h2>
+<table>
+<thead>
+<tr>
+<th>Chỉ tiêu</th>
+<th>Cách ghi nhận đề nghị</th>
+<th>Trạng thái hiện có</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đúng sự kiện / không bỏ sót</td>
+<td>Đối chiếu tập chuẩn theo người, ngày, loại và thời lượng; báo cả số sai và số thiếu</td>
+<td>Chưa có số đo tập dữ liệu thật được duyệt</td>
+</tr>
+<tr>
+<td>Dòng phải sửa / còn nghi vấn</td>
+<td>Số dòng sửa hoặc giữ review trên tổng dòng được kiểm tra, ghi rõ mẫu số</td>
+<td>Chưa có baseline</td>
+</tr>
+<tr>
+<td>Thời gian mỗi kỳ</td>
+<td>Đo từ chuẩn bị đến bản được duyệt, gồm chạy AI, chờ, review và sửa</td>
+<td>Chưa có phép đo trước–sau tương đương</td>
+</tr>
+<tr>
+<td>Khả năng truy vết</td>
+<td>Tỷ lệ dòng dùng tính công trong tập nghiệm thu có Source ID đối chiếu được</td>
+<td>Có cơ chế; cần xác nhận trên tập nghiệm thu</td>
+</tr>
+<tr>
+<td>Chi phí mỗi phiên / kỳ</td>
+<td>API thực dùng + phần công cụ / hạ tầng được phân bổ; ghi người trả</td>
+<td>Có dự toán; thực chi chưa xác định từ ảnh</td>
+</tr>
+<tr>
+<td>Phục hồi / độ đầy đủ</td>
+<td>Ghi riêng ca mất mạng, bỏ lịch, quota và khoảng trống lịch sử</td>
+<td>Cần nghiệm thu vận hành</td>
+</tr>
+</tbody>
+</table>
+<p>So sánh cùng phạm vi kỳ công, số tin và tiêu chí duyệt. Không dùng số dòng mã, lượng gọi AI hoặc số test thay cho kết quả nghiệp vụ. Đánh giá thời gian cần tính cả công sửa lỗi / review để tránh chuyển việc từ khâu tổng hợp sang khâu kiểm tra. Cách đo này là đề nghị áp dụng, không phải số liệu AttendSift AI đã đạt. [S1, S2]</p>
+<p><strong>Chưa công bố ROI hoặc tỷ lệ tiết kiệm.</strong> Muốn tính ROI cần lợi ích được xác nhận và tổng chi phí cùng kỳ, gồm công sức triển khai / vận hành nếu được định giá. Khi đủ dữ liệu và chi phí lớn hơn 0: ROI = (lợi ích được xác nhận − tổng chi phí) / tổng chi phí. Thời gian được giải phóng chưa tự động trở thành khoản tiền tiết kiệm thực thu.</p>
+<h2>Đề nghị cấp quản lý thống nhất</h2>
+<p>Ghi nhận các đầu ra đã có; chỉ định đầu mối Nhân sự và kỹ thuật; chọn môi trường chính; duyệt phạm vi dữ liệu và dịch vụ AI; thống nhất ngưỡng nghiệm thu sau khi có baseline. Chi theo nhu cầu được duyệt, tận dụng hạ tầng hiện có và theo dõi mức trần trong ảnh.</p>
+<p>Tạm dừng dùng kết quả chính thức nếu có sai công chưa giải thích được, thiếu nguồn quan trọng, gửi dữ liệu chưa được phép hoặc vượt mức chi được duyệt. Việc dùng chốt công chỉ bắt đầu sau xác nhận của đơn vị chịu trách nhiệm, không chỉ theo đánh giá của người lập trình.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>07 / 08</span></footer></section><section id="page-8" class="report-page references"><header class="page-header"><span>ATTENDSIFT AI / BÁO CÁO KẾT QUẢ &amp; HOÀN THIỆN V2</span><span>22/10/2026</span></header><h1>07 · Đối chiếu báo cáo thực tế và căn cứ</h1>
+<h2>Hai tài liệu được chọn để tham khảo</h2>
+<p><strong>S1 · DORA / Google Cloud — ROI of AI-assisted Software Development.</strong> Tài liệu có khung xem xét chi phí và lợi ích của AI; phần giới thiệu chính thức được cập nhật 22/04/2026, hướng dẫn công khai ngày 09/06/2026. Báo cáo AttendSift áp dụng cách tách chi phí, lợi ích và giả định; không vay mượn ROI của tổ chức khác.</p>
+<p><strong>S2 · Atlassian — State of Developer Experience 2026.</strong> Phần công khai phân biệt lợi ích ở từng thao tác với trở ngại của toàn quy trình. Báo cáo AttendSift bổ sung thời gian review / sửa và đầu mối nghiệm thu; không suy ra độ chính xác chấm công từ khảo sát ngành.</p>
+<p>Đây là <strong>hai nguồn tham khảo phù hợp</strong>, không có căn cứ gọi là bảng xếp hạng số 1–2 toàn cầu. Đối chiếu dựa trên phần công khai chính thức và hướng dẫn đi kèm; không tuyên bố đã đọc toàn bộ nội dung tải qua biểu mẫu. Các cách áp dụng là nhận định biên soạn, không phải chứng nhận của DORA / Atlassian cho dự án.</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nguồn tra cứu và vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><a href="https://dora.dev/ai/roi/report/">DORA ROI report</a> · <a href="https://cloud.google.com/blog/products/ai-machine-learning/how-to-measure-the-business-value-of-generative-ai/">Hướng dẫn Google Cloud</a> — giá trị và chi phí</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://www.atlassian.com/teams/software-development/state-of-developer-experience-2026">Atlassian DevEx 2026</a> — kết quả toàn quy trình</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://developer.chatwork.com/reference/get-rooms-room_id-messages">Chatwork Messages API</a> — giới hạn nguồn</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a> — điều kiện dữ liệu</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API Pricing</a> — free / paid, usage</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><a href="https://vercel.com/docs/plans/hobby">Vercel Hobby</a> — phạm vi gói hosting</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Căn cứ nội bộ:</strong> N1: PDF gốc 03 trang do người thực hiện gửi. N2: ảnh chi phí trong trao đổi, trần 3.000.000 VNĐ. N3: đề án kỹ thuật 13 trang ngày 21/10/2026 và mã nguồn tương ứng. N4: báo cáo kiểm chứng EXE / giao diện ngày 21/10. N5: tài liệu kiến trúc, nghiệp vụ và retention trong repository.</p>
+<p>Các nguồn online được kiểm tra ngày 22/10/2026; điều khoản và giá cần kiểm tra lại khi mua. Không có hóa đơn / báo cáo usage kèm hồ sơ để xác nhận tổng thực chi. Bản chỉnh lý không sửa file gốc, không thay đổi ứng dụng, không phát sinh mua dịch vụ hoặc triển khai production.</p><footer class="page-footer"><span>ĐẶNG GIA KHÁNH · BỘ PHẬN AI / TÀI LIỆU NỘI BỘ</span><span>08 / 08</span></footer></section><button class="print-button" onclick="window.print()">In / Xuất PDF</button></body></html>

@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-06",
+  "pytest": {"passed": 599, "skipped": 2, "failed": 0},
+  "focused_checkpoint_tests": "8 passed; previous completed message survives provider failure and same-session resume",
+  "javascript_runtime": "node tests/test_cloud_ai_retry.js passed: same session, eventual recovery, 3 retry limit, no retries for permanent errors",
+  "retry_delays_seconds": [3, 6, 12],
+  "automatic_retry_errors": ["AI HTTP 502", "AI HTTP 503", "AI HTTP 504", "AI timeout", "AI connection error"],
+  "not_retried": ["Invalid API key", "Permission denied", "Quota exceeded", "Invalid AI output", "Other application errors"],
+  "public_assets_rebuilt": true,
+  "production_deployed": false,
+  "provider_availability_verified": false,
+  "private_data_changed": false
+}

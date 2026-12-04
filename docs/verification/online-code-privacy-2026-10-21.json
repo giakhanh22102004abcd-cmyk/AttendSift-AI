@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-21",
+  "scope": "Source and internal-state confidentiality for the online Cloud application",
+  "unit_tests": {
+    "passed": 530,
+    "skipped": 1,
+    "skip_reason": "Existing MFA Postgres concurrency test requires a dedicated database"
+  },
+  "delivery": {
+    "explicit_asset_manifest": true,
+    "entire_public_directory_checked": true,
+    "unlisted_files_denied_after_login": true,
+    "source_maps_not_published": true,
+    "internal_event_fields_private_by_default": true,
+    "session_and_metadata_projections_checked": true
+  },
+  "browser": {
+    "review_without_raw_json_editor": true,
+    "server_review_saved": true,
+    "excel_export_and_download": true,
+    "mobile_review_layout": true,
+    "cloud_dashboard_and_original_tabs": true,
+    "javascript_errors": [],
+    "unexpected_failed_requests": []
+  },
+  "deployment": {
+    "production_update_confirmed": false,
+    "requires": "Push reviewed commit and redeploy Vercel"
+  },
+  "limits": [
+    "Browser-delivered HTML, CSS and JavaScript remain inspectable",
+    "Hosting and repository administrators may access server source",
+    "Tests use synthetic credentials and data; no authenticated production audit"
+  ]
+}

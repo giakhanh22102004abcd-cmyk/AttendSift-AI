@@ -1,0 +1,624 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đề án AttendSift AI</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#eaece8;color:#24363b;font:10.5pt/1.65 Arial,sans-serif}
+.report-page{width:210mm;height:297mm;margin:18px auto;padding:17mm 17mm 20mm;background:#fff;position:relative;break-after:page;overflow:hidden}
+.report-page>p:last-of-type{margin-bottom:0}.diagram-page{font-size:9.5pt;line-height:1.55}.diagram-page .diagram{max-height:98mm}.diagram-page h2{margin-top:14px}.diagram-page table{font-size:10px;line-height:1.5}.diagram-page td,.diagram-page th{padding:7px 9px}
+.page-top{display:flex;justify-content:space-between;border-bottom:1px solid #dbdfd7;padding-bottom:9px;margin-bottom:16px;font-size:8px;letter-spacing:1.7px;color:#60716b}
+h1{font:700 29px/1.2 Arial,sans-serif;color:#243b40;margin:8px 0 21px;letter-spacing:normal}h2{font-size:15px;margin:20px 0 8px;color:#3c585b}h3{font-size:13px}p{margin:0 0 12px}strong{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:10.5px;line-height:1.65;table-layout:fixed}th{text-align:left;background:#eff2ec;color:#3d575b;font-weight:700;padding:10px;border-bottom:1px solid #bfcabc}td{padding:9px 10px;vertical-align:top;border-bottom:1px solid #e5e6df;overflow-wrap:anywhere}tr:nth-child(even) td{background:#fafaf6}th:first-child,td:first-child{width:28%}a{color:#41676b;text-decoration:none}code{font:10px Consolas,monospace;overflow-wrap:anywhere}ul,ol{padding-left:21px;margin:12px 0}li{margin:7px 0}.diagram{width:100%;height:auto;max-height:151mm;display:block;margin:16px 0}
+.footer{position:absolute;bottom:10mm;left:17mm;right:17mm;display:flex;justify-content:space-between;border-top:1px solid #dfe1d9;padding-top:8px;font-size:8px;letter-spacing:.5px;color:#697974}
+.cover{border-top:7mm solid #ffcc00;padding-top:24mm;background:linear-gradient(150deg,#fff 50%,#f4f3e9)}.cover h1{font-size:48px;max-width:530px;line-height:1.12;margin:24px 0 18px}.cover h2{font:600 24px/1.4 Arial,sans-serif;max-width:530px}.cover table{margin:25px 0 24px;font-size:12px}.cover p{max-width:560px}.toc table{font-size:11px}.toc td:first-child,.toc th:first-child{width:10%}.toc td:nth-child(2){font-weight:700}.budget>p:first-of-type{background:#fff5d0;border-left:4px solid #d1b054;padding:16px;font-size:16px}.budget table{font-size:11px}.budget td:nth-child(2){font-weight:700;color:#806000}.source table{font-size:10px}.source p{font-size:11px}
+.print-button{position:fixed;right:22px;bottom:22px;padding:13px 22px;background:#ffcc00;border:1px solid #a88d00;border-radius:8px;color:#24363b;font-weight:bold;cursor:pointer;z-index:10}
+@media print{body{background:white}.report-page{margin:0;box-shadow:none}.report-page:last-of-type{break-after:auto}.print-button{display:none}}
+@media screen and (max-width:820px){body{overflow-x:auto}.report-page{margin:12px}.print-button{bottom:12px;right:12px}}
+</style></head><body><section class="report-page cover" id="page-1"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>Đề án hệ thống chấm công Chatwork</h1>
+<p><strong>ATTENDSIFT AI · HỒ SƠ ĐỀ XUẤT PILOT</strong></p>
+<h2>Từ tin nhắn công việc đến bảng công có căn cứ</h2>
+<p>Thu thập có kiểm soát. Trích xuất bằng AI. Đối chiếu bằng nguồn. Người phụ trách quyết định.</p>
+<table>
+<thead>
+<tr>
+<th>Thông tin hồ sơ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phiên bản</td>
+<td>2.0 · Ngày 21/10/2026</td>
+</tr>
+<tr>
+<td>Đơn vị thực hiện</td>
+<td>Đặng Gia Khánh / Bộ phận AI</td>
+</tr>
+<tr>
+<td>Đối tượng</td>
+<td>Ban quản lý, nhân sự và đội kỹ thuật</td>
+</tr>
+<tr>
+<td>Phạm vi</td>
+<td>Windows Local và website Cloud</td>
+</tr>
+<tr>
+<td>Đầu ra</td>
+<td>Excel 5 sheet, lịch sử phiên và dấu vết đối chiếu</td>
+</tr>
+<tr>
+<td>Giai đoạn đề nghị</td>
+<td>Pilot 03 tháng, có đánh giá trước khi mở rộng</td>
+</tr>
+<tr>
+<td>Mức trần tham khảo</td>
+<td>3.000.000 VNĐ, giải ngân theo nhu cầu được duyệt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hồ sơ phục vụ xem xét nội bộ.</strong> Các mức tiền là đề xuất theo thông tin cung cấp, không phải báo giá nhà cung cấp hoặc chi phí đã phát sinh.</p>
+<p>Tài liệu này cập nhật từ bản “Hệ thống chấm công Chatwork — User / System / Data Flow”, phiên bản 1.0 ngày 06/10/2026, đồng thời đối chiếu mã nguồn và bằng chứng kiểm thử hiện có. Thông tin trong file tham chiếu được xem là đầu vào phân tích, không phải bằng chứng mọi chức năng đã nghiệm thu.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>01 / 13</span></footer></section><section class="report-page toc" id="page-2"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>Mục lục và cách đọc</h1>
+<p><strong>BẢN ĐỒ TÀI LIỆU</strong></p>
+<table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Nội dung</th>
+<th>Câu hỏi được giải đáp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03</td>
+<td>Tóm tắt điều hành</td>
+<td>Giải quyết vấn đề gì, triển khai đến đâu?</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Nguồn lực và ngân sách</td>
+<td>Chi cho mục đích nào, khi nào mới mua?</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Kiến trúc tổng thể</td>
+<td>Thành phần nào chịu trách nhiệm gì?</td>
+</tr>
+<tr>
+<td>06</td>
+<td>User Flow</td>
+<td>Người dùng thao tác từ đầu đến cuối thế nào?</td>
+</tr>
+<tr>
+<td>07</td>
+<td>System Flow</td>
+<td>Hệ thống đồng bộ và phân tích ra sao?</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Recovery, export và validation</td>
+<td>Xử lý bỏ lỡ lịch, lỗi và bản tạm thế nào?</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Data Flow</td>
+<td>Dữ liệu đi đâu và ra ngoài ở điểm nào?</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Mô hình dữ liệu</td>
+<td>Lưu gì, liên kết và giữ phiên bằng cách nào?</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Bảo mật và vận hành</td>
+<td>Ranh giới truy cập, sao lưu và lưu giữ?</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Kế hoạch pilot và nghiệm thu</td>
+<td>Ai chịu trách nhiệm, đo kết quả bằng gì?</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Thiết kế và nguồn tham khảo</td>
+<td>Căn cứ nào được dùng, giả định nào cần chốt?</td>
+</tr>
+</tbody>
+</table>
+<h2>Ba góc nhìn cần phân biệt</h2>
+<p><strong>User Flow:</strong> hành động và quyết định của người sử dụng; tập trung vào hoàn thành bảng công đúng quy trình.</p>
+<p><strong>System Flow:</strong> chuỗi xử lý và nhánh lỗi của phần mềm; phân biệt rõ đồng bộ với phân tích AI.</p>
+<p><strong>Data Flow:</strong> nguồn, kho lưu, phép biến đổi và đích dữ liệu; chỉ rõ ranh giới Local, Cloud và nhà cung cấp AI.</p>
+<h2>Trạng thái trong hồ sơ</h2>
+<p><strong>Đã có trong mã nguồn:</strong> có thành phần triển khai tương ứng; không thay cho nghiệm thu trên hạ tầng công ty. <strong>Cần nghiệm thu pilot:</strong> cần kiểm tra bằng dữ liệu và cách vận hành được công ty chấp thuận. <strong>Đề xuất:</strong> kế hoạch hoặc mục tiêu, chưa cam kết đã thực hiện.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>02 / 13</span></footer></section><section class="report-page " id="page-3"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>01 · Tóm tắt điều hành</h1>
+<h2>Vấn đề và giá trị đề xuất</h2>
+<p>Tin chấm công trong Chatwork có thể báo hộ nhiều người, chứa nhiều ngày, tên thường gọi, OT và nghỉ trong cùng nội dung. Tổng hợp thủ công mất công đối chiếu; AI đơn thuần có thể chọn sai người hoặc dùng ngày gửi thay cho ngày làm.</p>
+<p>AttendSift AI tổ chức một quy trình có truy vết: lưu tin nguồn, tạo snapshot theo phiên, trích xuất sự kiện, kiểm tra bằng chứng và tách dòng cần rà soát trước khi xuất Excel. Người phụ trách giữ quyền sửa, xác nhận hoặc loại sự kiện chưa rõ.</p>
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Kết quả kỳ vọng và cách chứng minh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giảm thao tác tổng hợp</td>
+<td>Đo thời gian hoàn thành cùng một kỳ trước và sau pilot</td>
+</tr>
+<tr>
+<td>Giữ căn cứ kiểm tra</td>
+<td>Mỗi dòng dùng tính công truy ngược được tin nguồn</td>
+</tr>
+<tr>
+<td>Hạn chế nhầm người / ngày</td>
+<td>Đối chiếu danh sách chính thức và tiêu đề ngày trong tin</td>
+</tr>
+<tr>
+<td>Bàn giao thống nhất</td>
+<td>Excel tách tin gốc, chi tiết, tổng kết, kiểm tra và CTV</td>
+</tr>
+<tr>
+<td>Dùng được trong môi trường công ty</td>
+<td>Nghiệm thu riêng trên máy nhận Local và hạ tầng Cloud</td>
+</tr>
+</tbody>
+</table>
+<h2>Phạm vi và mức độ sẵn sàng</h2>
+<p><strong>Đã có:</strong> giao diện sáng trên các trang, Local SQLite, Cloud PostgreSQL, adapter AI, danh sách nhân viên có revision, snapshot, kiểm tra nguồn, sửa kết quả, Excel 5 sheet và lịch sử phiên. Bằng chứng bản sửa ngày 21/10/2026 ghi nhận 542 test đạt, 1 test cần PostgreSQL bị bỏ qua; EXE tương ứng đã kiểm tra runtime và WebView2.</p>
+<p><strong>Cần nghiệm thu:</strong> độ đúng trên tập tin đã được phép sử dụng, đồng bộ theo lịch khi máy nghỉ, chuyển máy, khôi phục bản sao lưu và chi phí API thực tế. Chưa có benchmark độc lập về độ chính xác hoặc thời gian tiết kiệm.</p>
+<p><strong>Ngoài phạm vi:</strong> tính lương tự động, thay hệ thống HRM, tự duyệt công, tự phân xử hai người trùng tên, đồng bộ database Local–Cloud và giấu tuyệt đối mã giao diện trình duyệt.</p>
+<h2>Quyết định đề nghị</h2>
+<p>Phê duyệt pilot 03 tháng với đầu mối nhân sự và kỹ thuật; chọn môi trường lưu dữ liệu chính; phê duyệt nhà cung cấp AI và cách xử lý dữ liệu trước khi dùng hồ sơ thật. Ngân sách giải ngân theo từng nhu cầu, có mốc đánh giá để tiếp tục, điều chỉnh hoặc dừng.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>03 / 13</span></footer></section><section class="report-page budget" id="page-4"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>02 · Nguồn lực và ngân sách</h1>
+<p><strong>TRẦN ĐỀ XUẤT: 3.000.000 VNĐ / 03 THÁNG PILOT</strong></p>
+<p>Không chi ngay toàn bộ. Các khoản được tách theo mục đích để công ty duyệt độc lập; số tiền dưới đây xuất phát từ ảnh ngân sách do người đề xuất cung cấp, không phải giá thị trường đã xác nhận.</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Mức tham khảo</th>
+<th>Điều kiện sử dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quyền dùng công cụ ChatGPT</td>
+<td>Tài nguyên hiện có</td>
+<td>Công ty bố trí quyền cho đội phát triển; không cộng thêm số tiền khi chưa có báo giá</td>
+</tr>
+<tr>
+<td>Gemini miễn phí</td>
+<td>0 VNĐ</td>
+<td>Chỉ thử với dữ liệu giả lập / đã loại thông tin riêng; kiểm tra quota và điều khoản</td>
+</tr>
+<tr>
+<td>Dự phòng API trả phí</td>
+<td>Tối đa 500.000 VNĐ</td>
+<td>Dữ liệu thật chỉ dùng dịch vụ đã được duyệt; theo dõi usage và ngân sách</td>
+</tr>
+<tr>
+<td>VPS / hạ tầng online</td>
+<td>Tối đa 1.800.000 VNĐ</td>
+<td>Dự toán cho 12 tháng, chỉ mua nếu chọn triển khai online và được duyệt</td>
+</tr>
+<tr>
+<td>Phần trần chưa phân bổ</td>
+<td>700.000 VNĐ</td>
+<td>Chưa xác định hạng mục; giữ lại, không tự coi là khoản phải chi</td>
+</tr>
+</tbody>
+</table>
+<h2>Cách đọc con số</h2>
+<p>Hai khoản có dự toán chi là <strong>500.000 + 1.800.000 = 2.300.000 VNĐ</strong>. Chênh lệch so với mức trần là <strong>700.000 VNĐ chưa phân bổ</strong>, không phải một dịch vụ bổ sung đã được duyệt. VPS là gói tham khảo 12 tháng, không chia thành chi phí 03 tháng hoặc khẳng định mua trong pilot.</p>
+<h2>Điều kiện trước khi giải ngân</h2>
+<p>Trong kiến trúc hiện tại, ChatGPT phục vụ phát triển; ứng dụng gọi API bằng khóa riêng. Không quy đổi quyền ChatGPT sẵn có thành ngân sách API. Giá API phụ thuộc nhà cung cấp, model, token và tỷ giá tại thời điểm mua. [S4, S5]</p>
+<p>Google quy định không gửi thông tin cá nhân, nhạy cảm hoặc bí mật vào Unpaid Services. Vì vậy, phương án 0 đồng không mặc định phù hợp với dữ liệu nhân sự thật. Cần chọn gói và điều kiện xử lý dữ liệu được công ty chấp thuận. [S5, S6]</p>
+<p>Nếu tiếp tục dùng Vercel, phải kiểm tra gói phù hợp hoạt động công ty; không mặc định Hobby dùng cho vận hành thương mại. VPS và Vercel là các phương án cần lựa chọn, không tự mua cả hai. Chưa có dự toán riêng cho database, domain, thuế hoặc sao lưu ngoài máy; cần lấy báo giá nếu phát sinh. [S7]</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>04 / 13</span></footer></section><section class="report-page  diagram-page" id="page-5"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>03 · Kiến trúc tổng thể</h1>
+<p><svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="680" height="415" viewBox="0 0 680 415" role="img" aria-label="architecture"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#7f8f8b"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#24363b}</style><rect width="680" height="415" rx="14" fill="#f6f5ef"/><text x="24" y="30" font-size="12" font-weight="700" letter-spacing="1">WINDOWS LOCAL</text><rect x="20" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="34" y="72" font-weight="700" font-size="17">EXE / localhost</text><text x="34" y="90" font-size="14" fill="#566171">Máy Windows của người vận hành</text><rect x="20" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="152" font-weight="700" font-size="17">Backend Flask</text><text x="34" y="170" font-size="14" fill="#566171">Đồng bộ, phân tích và kiểm tra</text><path d="M165,114 L165,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="232" font-weight="700" font-size="17">SQLite</text><text x="34" y="250" font-size="14" fill="#566171">Tin, registry, phiên và chỉnh sửa</text><path d="M165,194 L165,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="312" font-weight="700" font-size="17">Excel 5 sheet</text><text x="34" y="330" font-size="14" fill="#566171">File bàn giao và tổng quan chỉ đọc</text><path d="M165,274 L165,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="374" y="30" font-size="12" font-weight="700" letter-spacing="1">WEBSITE CLOUD</text><rect x="370" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="384" y="72" font-weight="700" font-size="17">Trình duyệt / đăng nhập</text><text x="384" y="90" font-size="14" fill="#566171">Máy tính hoặc điện thoại</text><rect x="370" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="152" font-weight="700" font-size="17">Backend Flask</text><text x="384" y="170" font-size="14" fill="#566171">Xác thực, API và logic nghiệp vụ</text><path d="M515,114 L515,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="232" font-weight="700" font-size="17">PostgreSQL</text><text x="384" y="250" font-size="14" fill="#566171">Kho dữ liệu Cloud độc lập Local</text><path d="M515,194 L515,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="312" font-weight="700" font-size="17">Excel 5 sheet</text><text x="384" y="330" font-size="14" fill="#566171">Tải file qua phiên được xác thực</text><path d="M515,274 L515,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="22" y="387" font-size="11" fill="#566171">Mỗi backend kết nối Chatwork và API AI qua Internet. Hai kho không tự đồng bộ.</text></svg></p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Trách nhiệm và ranh giới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giao diện</td>
+<td>Các trang Tổng quan, Đồng bộ, Xuất công, Lịch sử, Thiết lập, Nhân viên</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Kiểm soát truy cập, đồng bộ, snapshot, gọi AI và kiểm tra nghiệp vụ</td>
+</tr>
+<tr>
+<td>Lưu trữ</td>
+<td>Local dùng SQLite; Cloud dùng PostgreSQL; hai kho độc lập</td>
+</tr>
+<tr>
+<td>Chatwork</td>
+<td>Nguồn tin và thông tin người gửi; truy cập theo phòng đã cấu hình</td>
+</tr>
+<tr>
+<td>AI adapter</td>
+<td>Gemini / OpenAI / Claude; trả cấu trúc sự kiện để backend kiểm tra</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>Báo cáo bàn giao 5 sheet; tổng quan đọc workbook đã chọn</td>
+</tr>
+</tbody>
+</table>
+<h2>Nguyên tắc thiết kế</h2>
+<p><strong>Đồng bộ và phân tích tách nhau:</strong> lịch đồng bộ thu thập tin, không tự gọi AI. Người dùng bắt đầu phân tích từ nghiệp vụ xuất công.</p>
+<p><strong>AI hỗ trợ trích xuất:</strong> dữ liệu AI phải qua đối chiếu nguồn, danh tính, ngày, thời lượng và trùng lặp. Danh sách chính thức có thẩm quyền phân nhóm ở backend, không giao toàn quyền quyết định cho mô hình.</p>
+<p><strong>Phiên có ngữ cảnh riêng:</strong> tin và danh sách nhân viên được snapshot. Khi đổi danh sách, cần tạo phiên mới; kết quả cũ giữ nguyên ngữ cảnh để kiểm tra lại.</p>
+<p><strong>Local-first là lựa chọn vận hành:</strong> dữ liệu Local lưu trên máy, nhưng nội dung gửi tới Chatwork/AI vẫn qua Internet. Cloud thuận tiện truy cập điện thoại khi được triển khai và xác thực; không mở localhost trực tiếp ra Internet.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>05 / 13</span></footer></section><section class="report-page  diagram-page" id="page-6"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>04 · User Flow</h1>
+<p><strong>MỤC TIÊU: HOÀN THÀNH MỘT KỲ CÔNG CÓ THỂ ĐỐI CHIẾU</strong></p>
+<p><svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="680" height="415" viewBox="0 0 680 415" role="img" aria-label="user-flow"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#7f8f8b"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#24363b}</style><rect width="680" height="415" rx="14" fill="#f6f5ef"/><text x="24" y="30" font-size="12" font-weight="700" letter-spacing="1">A · CHUẨN BỊ</text><rect x="20" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="34" y="72" font-weight="700" font-size="17">01 · Truy cập</text><text x="34" y="90" font-size="14" fill="#566171">Mở EXE hoặc đăng nhập Cloud</text><rect x="20" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="152" font-weight="700" font-size="17">02 · Thiết lập</text><text x="34" y="170" font-size="14" fill="#566171">Chọn phòng, cấu hình Chatwork / AI</text><path d="M165,114 L165,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="232" font-weight="700" font-size="17">03 · Danh sách chính thức</text><text x="34" y="250" font-size="14" fill="#566171">Nhập ID, họ tên và tên thường dùng</text><path d="M165,194 L165,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="312" font-weight="700" font-size="17">04 · Đồng bộ / chọn tháng</text><text x="34" y="330" font-size="14" fill="#566171">Đọc tin nguồn và kiểm tra phạm vi</text><path d="M165,274 L165,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="374" y="30" font-size="12" font-weight="700" letter-spacing="1">B · HOÀN THÀNH KỲ CÔNG</text><rect x="370" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="384" y="72" font-weight="700" font-size="17">05 · Tạo phiên phân tích</text><text x="384" y="90" font-size="14" fill="#566171">Snapshot và trích xuất sự kiện</text><rect x="370" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="152" font-weight="700" font-size="17">06 · Có dòng nghi vấn?</text><text x="384" y="170" font-size="14" fill="#566171">Có: xem nguồn, sửa / xác nhận /</text><text x="384" y="186" font-size="14" fill="#566171">loại</text><path d="M515,114 L515,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="232" font-weight="700" font-size="17">07 · Kiểm tra kết quả</text><text x="384" y="250" font-size="14" fill="#566171">Chính thức và CTV được tách riêng</text><path d="M515,194 L515,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="312" font-weight="700" font-size="17">08 · Tải Excel / lưu bản duyệt</text><text x="384" y="330" font-size="14" fill="#566171">Nhân sự phê duyệt trước khi sử</text><text x="384" y="346" font-size="14" fill="#566171">dụng</text><path d="M515,274 L515,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><path d="M310,322 H340 V82 H364" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="22" y="387" font-size="11" fill="#566171">Sau bước 04 → 05. Thiếu danh sách: quay về 03. Chưa đủ lịch sử: kiểm tra hoặc bản tạm.</text></svg></p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Người dùng thực hiện</th>
+<th>Điều kiện chuyển bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bàn giao / truy cập</td>
+<td>Mở EXE hoặc đăng nhập Cloud</td>
+<td>Đúng môi trường và quyền truy cập</td>
+</tr>
+<tr>
+<td>Thiết lập lần đầu</td>
+<td>Nhập khóa, chọn phòng, kiểm tra kết nối</td>
+<td>Dịch vụ khả dụng; dữ liệu được phép xử lý</td>
+</tr>
+<tr>
+<td>Chuẩn bị nhân sự</td>
+<td>Nhập ID, họ tên, tên thường dùng; kiểm tra người trùng tên</td>
+<td>Danh sách chính thức đã thiết lập</td>
+</tr>
+<tr>
+<td>Đồng bộ / chọn tháng</td>
+<td>Kiểm tra tin và phạm vi kỳ; chọn tháng báo cáo</td>
+<td>Nhận biết tình trạng đầy đủ của lịch sử</td>
+</tr>
+<tr>
+<td>Phân tích / đối chiếu</td>
+<td>Chờ xử lý; đọc nguồn, sửa / xác nhận / loại dòng</td>
+<td>Dòng được dùng tính công vượt qua kiểm tra</td>
+</tr>
+<tr>
+<td>Xuất / lưu</td>
+<td>Tải Excel, kiểm tra chính thức và CTV riêng</td>
+<td>Người phụ trách phê duyệt bản dùng nghiệp vụ</td>
+</tr>
+</tbody>
+</table>
+<h2>Hai nhánh ngoại lệ quan trọng</h2>
+<p><strong>Chưa thiết lập danh sách:</strong> ứng dụng chặn tạo phiên. Danh sách đã thiết lập nhưng không còn người hoạt động có thể tiếp tục báo cáo CTV khi xác nhận riêng; đây không phải cách bỏ qua bước nhập danh sách cho máy mới.</p>
+<p><strong>Lịch sử chưa được xác minh đầy đủ:</strong> người dùng kiểm tra nguồn và đồng bộ bù. Nếu vẫn cần bản tạm, phải chấp nhận trạng thái tạm theo giao diện; tải được file không có nghĩa kỳ công đã được duyệt.</p>
+<p>Tên “Quân” trùng giữa hai nhân viên vẫn cần chọn đúng người. Chỉ khớp ngày chưa đủ căn cứ nhận diện; tên đầy đủ hoặc xác nhận có truy vết mới giải quyết được trường hợp đó.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>06 / 13</span></footer></section><section class="report-page  diagram-page" id="page-7"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>05 · System Flow</h1>
+<p><strong>HAI QUY TRÌNH TÁCH BIỆT: THU THẬP TIN VÀ TẠO BÁO CÁO</strong></p>
+<p><svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="680" height="495" viewBox="0 0 680 495" role="img" aria-label="system-flow"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#7f8f8b"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#24363b}</style><rect width="680" height="495" rx="14" fill="#f6f5ef"/><text x="24" y="30" font-size="12" font-weight="700" letter-spacing="1">A · ĐỒNG BỘ — KHÔNG GỌI AI</text><rect x="20" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="34" y="72" font-weight="700" font-size="17">Lịch / người dùng kích hoạt</text><text x="34" y="90" font-size="14" fill="#566171">Task Scheduler / Cron / thao tác</text><rect x="20" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="152" font-weight="700" font-size="17">Kiểm tra quyền và khóa tác vụ</text><text x="34" y="170" font-size="14" fill="#566171">Tránh chạy chồng; lỗi được ghi lại</text><path d="M165,114 L165,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="232" font-weight="700" font-size="17">Gọi Chatwork</text><text x="34" y="250" font-size="14" fill="#566171">Lấy tin trong cửa sổ API hỗ trợ</text><path d="M165,194 L165,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="312" font-weight="700" font-size="17">Lưu theo ID và hash</text><text x="34" y="330" font-size="14" fill="#566171">Tin mới / không đổi / sửa phiên</text><text x="34" y="346" font-size="14" fill="#566171">bản</text><path d="M165,274 L165,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="370" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="392" font-weight="700" font-size="17">Lưu trạng thái đồng bộ</text><text x="34" y="410" font-size="14" fill="#566171">Thành công hoặc lỗi có dấu vết</text><path d="M165,354 L165,366" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="374" y="30" font-size="12" font-weight="700" letter-spacing="1">B · PHÂN TÍCH THEO YÊU CẦU</text><rect x="370" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="384" y="72" font-weight="700" font-size="17">Kiểm tra tháng và registry</text><text x="384" y="90" font-size="14" fill="#566171">Tạo snapshot cho phiên báo cáo</text><rect x="370" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="152" font-weight="700" font-size="17">Gọi adapter AI theo lô</text><text x="384" y="170" font-size="14" fill="#566171">Lưu checkpoint cho phần đã xử lý</text><path d="M515,114 L515,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="232" font-weight="700" font-size="17">Đối chiếu và validation</text><text x="384" y="250" font-size="14" fill="#566171">Nguồn, người, ngày, phút, trùng</text><path d="M515,194 L515,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="312" font-weight="700" font-size="17">Đủ căn cứ / cần review</text><text x="384" y="330" font-size="14" fill="#566171">Sửa và kiểm tra lại nếu cần</text><path d="M515,274 L515,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="370" y="370" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="392" font-weight="700" font-size="17">Lưu kết quả / xuất Excel</text><text x="384" y="410" font-size="14" fill="#566171">Giữ raw events và trạng thái phiên</text><path d="M515,354 L515,366" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="22" y="467" font-size="11" fill="#566171">Lỗi API / quota: giữ dữ liệu và trạng thái để xử lý tiếp; không tự coi là báo cáo đã duyệt.</text></svg></p>
+<h2>A · Đồng bộ định kỳ / theo yêu cầu</h2>
+<p>Local dùng Windows Task Scheduler khi được đăng ký; Cloud có lịch Cron cấu hình lúc 06:00 UTC, tương ứng 13:00 Việt Nam. Lịch là cấu hình triển khai, cần nghiệm thu quyền chạy và tình trạng máy chủ / máy Windows thực tế.</p>
+<p>Backend kiểm tra quyền và khóa tác vụ trước khi gọi Chatwork. Tin mới được lưu; tin không đổi được bỏ qua theo hash; tin sửa được cập nhật với lịch sử phiên bản. Hệ thống ghi trạng thái đồng bộ. Lỗi API cần hiển thị / lưu dấu vết, không coi là đã đồng bộ thành công.</p>
+<h2>B · Phân tích khi người dùng tạo báo cáo</h2>
+<p>Backend kiểm tra tháng và danh sách, tạo snapshot, rồi chia tin thành lô cho adapter AI. Kết quả từng lô được checkpoint để hỗ trợ tiếp tục phiên. Kết quả trả về được đối chiếu nguồn, chuẩn hóa danh tính, phân nhóm, xử lý OT trùng và kiểm tra lại trước khi lưu.</p>
+<p>Khi lỗi quota, kết nối hoặc phản hồi không hợp lệ, phiên giữ trạng thái và dữ liệu đã lưu để xử lý tiếp; không lấy kết quả chưa kiểm chứng làm bảng công cuối. Việc tiếp tục phải dựa vào trạng thái phiên và log đã có, không khẳng định mọi lỗi đều tự phục hồi.</p>
+<p><strong>Điểm kiểm soát:</strong> khóa đồng thời hạn chế hai tác vụ xung đột; snapshot giữ ngữ cảnh; danh sách chính thức được xét theo từng người; dòng nghi vấn đi vào luồng review. Hoạt ảnh 3D là minh họa hiển thị, không đo tiến độ nội bộ mô hình.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>07 / 13</span></footer></section><section class="report-page " id="page-8"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>06 · Recovery, export và validation</h1>
+<h2>Ba lớp phục hồi đồng bộ</h2>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Cơ chế / phạm vi</th>
+<th>Giới hạn cần nghiệm thu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lịch hệ điều hành</td>
+<td>Task Scheduler có cấu hình chạy khi bỏ lỡ lịch</td>
+<td>Phụ thuộc máy, quyền chạy, đăng ký task và mạng</td>
+</tr>
+<tr>
+<td>Khi mở ứng dụng</td>
+<td>Luồng catch-up rà trạng thái và lấy tin trong phạm vi hỗ trợ</td>
+<td>Không khôi phục được tin API không còn trả</td>
+</tr>
+<tr>
+<td>Trước khi xuất</td>
+<td>Kiểm tra dữ liệu trong kỳ, cảnh báo và cho đồng bộ / bản tạm</td>
+<td>Độ mới không chứng minh lịch sử đầy đủ</td>
+</tr>
+</tbody>
+</table>
+<p>Chatwork endpoint hiện dùng trả <strong>tối đa 100 tin</strong>, kể cả yêu cầu <code>force=1</code> cũng chỉ lấy cửa sổ mới nhất. Bỏ lỡ quá nhiều tin có thể gây khoảng trống không thể tự lấp bằng endpoint này. Trường hợp đó cần đối chiếu nguồn được phép cung cấp hoặc giữ trạng thái chưa xác minh. [S3]</p>
+<h2>Chuỗi kiểm tra trước khi cộng công</h2>
+<ol>
+<li><strong>Nguồn:</strong> Source ID có trong snapshot; người, ngày và nội dung có bằng chứng tương ứng.</li>
+<li><strong>Nhận diện:</strong> tên / tên thường dùng / ID khớp danh sách; tên trùng chưa rõ giữ để xác nhận.</li>
+<li><strong>Ngày:</strong> tách theo tiêu đề ngày làm trong báo cáo nhiều ngày, không mặc định ngày gửi.</li>
+<li><strong>Thời lượng và loại sự kiện:</strong> OT, nghỉ, đi trễ / về sớm phải khớp lời báo; định dạng không rõ cần kiểm tra.</li>
+<li><strong>Trùng lặp:</strong> đối chiếu cùng người, ngày và loại; không cộng đôi do AI lặp hoặc tin trích dẫn.</li>
+<li><strong>Phân nhóm:</strong> nhãn CTV được xét trong phạm vi người liên quan; không lan từ một dòng sang cả báo cáo.</li>
+</ol>
+<h2>Bản Excel và trách nhiệm phê duyệt</h2>
+<p><code>1_TIN_NHAN_GOC</code> giữ căn cứ; <code>2_CHAM_CONG</code> và <code>3_TONG_KET</code> dành cho chính thức; <code>4_CAN_KIEM_TRA</code> giữ dòng chưa được dùng tính công; <code>5_CTV</code> tách riêng cộng tác viên. Bảng tổng quan chỉ đọc kết quả workbook; ô công thức thiếu giá trị lưu không được giả thành số 0.</p>
+<p>Người phụ trách phải kiểm tra sheet nghi vấn, kỳ công, danh sách và trạng thái tạm trước khi chốt. Khi sửa logic hoặc danh sách, tạo phiên mới và xuất lại; file Excel cũ không tự đổi.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>08 / 13</span></footer></section><section class="report-page  diagram-page" id="page-9"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>07 · Data Flow</h1>
+<p><strong>THEO DÕI DỮ LIỆU TỪ NGUỒN ĐẾN BÁO CÁO</strong></p>
+<p><svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="680" height="495" viewBox="0 0 680 495" role="img" aria-label="data-flow"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#7f8f8b"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#24363b}</style><rect width="680" height="495" rx="14" fill="#f6f5ef"/><text x="24" y="30" font-size="12" font-weight="700" letter-spacing="1">DỮ LIỆU CHÍNH</text><rect x="20" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="34" y="72" font-weight="700" font-size="17">D1 · Chatwork → kho tin</text><text x="34" y="90" font-size="14" fill="#566171">ID, phòng, người gửi, giờ, body,</text><text x="34" y="106" font-size="14" fill="#566171">hash</text><rect x="20" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="152" font-weight="700" font-size="17">D2 · Snapshot theo phiên</text><text x="34" y="170" font-size="14" fill="#566171">Tin trong phạm vi và tháng báo cáo</text><path d="M165,114 L165,126" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="232" font-weight="700" font-size="17">D3 / D4 · API AI ↔ backend</text><text x="34" y="250" font-size="14" fill="#566171">Payload theo lô → sự kiện trung</text><text x="34" y="266" font-size="14" fill="#566171">gian</text><path d="M165,194 L165,206" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="312" font-weight="700" font-size="17">D5 · Kết quả kiểm tra</text><text x="34" y="330" font-size="14" fill="#566171">Chưa rõ → chỉnh sửa / xác nhận /</text><text x="34" y="346" font-size="14" fill="#566171">loại</text><path d="M165,274 L165,286" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><rect x="20" y="370" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="34" y="392" font-weight="700" font-size="17">D6 · Excel 5 sheet</text><text x="34" y="410" font-size="14" fill="#566171">Báo cáo tải và lưu bởi người có</text><text x="34" y="426" font-size="14" fill="#566171">quyền</text><path d="M165,354 L165,366" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="374" y="30" font-size="12" font-weight="700" letter-spacing="1">NGỮ CẢNH / ĐÍCH LIÊN QUAN</text><rect x="370" y="50" width="290" height="64" rx="10" fill="#fff7d6" stroke="#d8d8ca"/><text x="384" y="72" font-weight="700" font-size="17">Phiên bản tin</text><text x="384" y="90" font-size="14" fill="#566171">Giữ dấu vết khi nội dung nguồn đổi</text><rect x="370" y="130" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="152" font-weight="700" font-size="17">Registry và revision</text><text x="384" y="170" font-size="14" fill="#566171">Bổ sung danh sách chính thức vào</text><text x="384" y="186" font-size="14" fill="#566171">phiên</text><rect x="370" y="210" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="232" font-weight="700" font-size="17">Nhà cung cấp bên ngoài</text><text x="384" y="250" font-size="14" fill="#566171">Payload AI rời môi trường lưu trữ</text><rect x="370" y="290" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="312" font-weight="700" font-size="17">Chỉnh sửa và nhật ký</text><text x="384" y="330" font-size="14" fill="#566171">Tác động kết quả, không viết lại</text><text x="384" y="346" font-size="14" fill="#566171">tin gốc</text><rect x="370" y="370" width="290" height="64" rx="10" fill="#ffffff" stroke="#d8d8ca"/><text x="384" y="392" font-weight="700" font-size="17">Tổng quan đọc workbook</text><text x="384" y="410" font-size="14" fill="#566171">Hiển thị số liệu, không tự tính</text><text x="384" y="426" font-size="14" fill="#566171">lại công</text><path d="M316,82 L364,82" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><path d="M364,162 L316,162" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><path d="M316,242 L364,242" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><path d="M364,322 L316,322" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><path d="M316,402 L364,402" stroke="#7f8f8b" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="22" y="467" font-size="11" fill="#566171">Local / Cloud lưu riêng. Dòng cần review không cộng tổng; mọi kết quả giữ liên kết tin nguồn.</text></svg></p>
+<table>
+<thead>
+<tr>
+<th>Dòng dữ liệu</th>
+<th>Nội dung</th>
+<th>Đích và quyền biến đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 · Tin nguồn</td>
+<td>Room ID, Message ID, người gửi, thời gian, nội dung, hash</td>
+<td>Kho tin; thay đổi từ Chatwork được lưu phiên bản</td>
+</tr>
+<tr>
+<td>D2 · Snapshot</td>
+<td>Tin trong phạm vi, danh sách và revision, tháng báo cáo</td>
+<td>Phiên phân tích; giữ ngữ cảnh để kiểm tra lại</td>
+</tr>
+<tr>
+<td>D3 · Payload AI</td>
+<td>Tin theo lô, metadata người gửi, gợi ý nhận diện, schema / ngữ cảnh</td>
+<td>API nhà cung cấp đã cấu hình; rời máy / máy chủ</td>
+</tr>
+<tr>
+<td>D4 · Sự kiện AI</td>
+<td>Người, ngày, loại, phút / khoảng nghỉ, Source ID</td>
+<td>Kết quả trung gian; chưa được coi là công đã duyệt</td>
+</tr>
+<tr>
+<td>D5 · Kết quả và chỉnh sửa</td>
+<td>Sự kiện kiểm tra, cờ nghi vấn, sửa / xác nhận / loại</td>
+<td>Lưu theo phiên và nhật ký; không sửa tin gốc bằng AI</td>
+</tr>
+<tr>
+<td>D6 · Báo cáo</td>
+<td>Excel và dữ liệu tổng quan đọc từ workbook</td>
+<td>Người được phép tải / lưu file</td>
+</tr>
+</tbody>
+</table>
+<h2>Ranh giới tin cậy</h2>
+<p>Người dùng gửi lệnh qua giao diện; backend giữ khóa dịch vụ và quyết định nghiệp vụ. AI chỉ nhận payload cần thiết cho lô xử lý. Danh sách nhân viên chính thức được dùng ở backend để đối chiếu; không mô tả nhầm rằng toàn bộ master nhân sự luôn được gửi cho AI.</p>
+<p>Local và Cloud có kho riêng. Không có đường tự sao chép dữ liệu giữa hai môi trường. Chuyển danh sách bằng file là thao tác chủ động; phải bảo vệ file này như dữ liệu nhân sự. File Excel đã tải nằm ngoài chính sách dọn dữ liệu của Cloud.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>09 / 13</span></footer></section><section class="report-page " id="page-10"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>08 · Mô hình dữ liệu thực tế</h1>
+<h2>Local · SQLite</h2>
+<table>
+<thead>
+<tr>
+<th>Thực thể lưu trữ</th>
+<th>Nội dung chính và quan hệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>messages</code>, <code>message_versions</code></td>
+<td>Tin hiện tại, hash và các phiên bản sửa; liên kết bằng định danh tin</td>
+</tr>
+<tr>
+<td><code>sync_history</code></td>
+<td>Kết quả / mốc đồng bộ để theo dõi vận hành</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Thiết lập; registry nằm trong cấu hình có version / revision</td>
+</tr>
+<tr>
+<td><code>export_sessions</code></td>
+<td>Kỳ báo cáo, snapshot và trạng thái phiên</td>
+</tr>
+<tr>
+<td><code>ai_results</code></td>
+<td>Dữ liệu AI / kết quả xử lý gắn với phiên</td>
+</tr>
+<tr>
+<td><code>corrections</code></td>
+<td>Chỉnh sửa gắn với sự kiện và phiên</td>
+</tr>
+<tr>
+<td><code>action_events</code></td>
+<td>Nhật ký thao tác nghiệp vụ</td>
+</tr>
+</tbody>
+</table>
+<h2>Cloud · PostgreSQL</h2>
+<table>
+<thead>
+<tr>
+<th>Thực thể lưu trữ</th>
+<th>Nội dung chính và quan hệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cc_messages</code>, <code>cc_message_versions</code></td>
+<td>Khóa tin theo <code>(room_id, message_id)</code>; lịch sử sửa</td>
+</tr>
+<tr>
+<td><code>cc_settings</code></td>
+<td>Cấu hình và danh sách nhân viên có revision</td>
+</tr>
+<tr>
+<td><code>cc_sessions</code></td>
+<td>Snapshot, checkpoint, raw events, results và trạng thái</td>
+</tr>
+<tr>
+<td><code>cc_files</code></td>
+<td>Excel, SHA256; tham chiếu <code>session_id</code></td>
+</tr>
+<tr>
+<td><code>cc_leases</code>, <code>cc_actions</code></td>
+<td>Khóa tác vụ có hạn và nhật ký vận hành</td>
+</tr>
+<tr>
+<td><code>cc_auth_sessions</code>, <code>cc_login_attempts</code></td>
+<td>Phiên xác thực và kiểm soát thử đăng nhập</td>
+</tr>
+</tbody>
+</table>
+<h2>Khác biệt so với tài liệu tham chiếu</h2>
+<p>PDF v1.0 đề xuất các bảng <code>employees</code>, <code>employee_aliases</code>, <code>attendance_results</code>, <code>attendance_corrections</code>. Bản hiện hành lưu registry trong cấu hình và dùng cấu trúc phiên riêng cho Local / Cloud. Các bảng trong PDF vì vậy là thiết kế đề xuất, không được liệt kê như schema đã triển khai.</p>
+<p>Registry gồm ID ổn định, mã, họ tên, tên thường dùng, Chatwork account ID và trạng thái. Quan hệ logic là <strong>tin → snapshot phiên → sự kiện → chỉnh sửa / kiểm tra → workbook</strong>. Tên hiển thị không thay thế ID; thay đổi registry không viết lại ngữ cảnh phiên cũ.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>10 / 13</span></footer></section><section class="report-page " id="page-11"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>09 · Bảo mật và vận hành</h1>
+<h2>Kiểm soát được triển khai và trách nhiệm vận hành</h2>
+<table>
+<thead>
+<tr>
+<th>Phạm vi</th>
+<th>Cơ chế / yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud</td>
+<td>Đăng nhập quản trị, phiên xác thực, kiểm soát thử đăng nhập; TOTP khi được bật</td>
+</tr>
+<tr>
+<td>Khóa dịch vụ</td>
+<td>Giữ và xử lý ở backend; không đưa vào JavaScript, ảnh hoặc repository</td>
+</tr>
+<tr>
+<td>Tài nguyên giao diện</td>
+<td>Tách tài nguyên đăng nhập công khai và workspace cần xác thực</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Máy chủ localhost; bảo vệ tài khoản Windows, thiết bị và thư mục dữ liệu</td>
+</tr>
+<tr>
+<td>Truy vết</td>
+<td>Snapshot, phiên bản tin, chỉnh sửa và nhật ký thao tác</td>
+</tr>
+<tr>
+<td>Phân phối</td>
+<td>Bộ EXE sạch, không mang database, khóa hoặc danh sách thật của máy phát hành</td>
+</tr>
+</tbody>
+</table>
+<p>Mã HTML/CSS/JavaScript mà trình duyệt sử dụng vẫn có thể được xem sau khi truy cập. Đưa logic nghiệp vụ về backend làm giảm phần xử lý lộ ở client, không tạo khả năng “ẩn tất cả”. Minify và EXE không thay thế xác thực, phân quyền, cập nhật và bảo vệ máy chủ. Đây không phải chứng nhận hệ thống không thể bị tấn công.</p>
+<h2>Sao lưu và lưu giữ</h2>
+<p><strong>Local:</strong> người vận hành sao lưu database và dữ liệu cần giữ trước khi cập nhật hoặc chuyển máy; nghiệm thu khôi phục trên thư mục thử riêng. Gói cập nhật sạch không phải bản sao lưu.</p>
+<p><strong>Cloud:</strong> tác vụ có kiểm tra secret thực hiện chính sách dọn 3 tháng lịch. Tin tính theo thời gian gửi; phiên / file theo thời điểm tạo. Phiên đang giữ khóa có thể được hoãn dọn. Lần Cron hợp lệ đầu tiên có thể xóa dữ liệu cũ; không giả định có bản sao lưu tự động trước khi xóa. File đã tải và dữ liệu Local không bị tác vụ này xóa.</p>
+<h2>Trước khi dùng dữ liệu thật</h2>
+<p>Chốt nơi lưu chính, quyền quản trị, nhà cung cấp AI và điều khoản xử lý dữ liệu; kiểm tra HTTPS, MFA và biến môi trường của triển khai thực tế. Bố trí người nhận cảnh báo và lịch thử khôi phục. Các cơ chế mã nguồn không chứng minh hạ tầng đang được cấu hình đúng hoặc đủ yêu cầu pháp lý của công ty.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>11 / 13</span></footer></section><section class="report-page " id="page-12"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>10 · Kế hoạch pilot và nghiệm thu</h1>
+<h2>Lộ trình 03 tháng — đề xuất</h2>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Đầu việc</th>
+<th>Điều kiện chuyển giai đoạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tháng 1 · Chuẩn bị</td>
+<td>Chọn môi trường; hoàn thiện registry; duyệt dữ liệu và API; đo quy trình thủ công</td>
+<td>Bộ mẫu được nhân sự gắn nhãn; kết nối và chuyển máy đạt</td>
+</tr>
+<tr>
+<td>Tháng 2 · Chạy song song</td>
+<td>Xuất thử cùng kỳ với cách cũ; review từng sai lệch; ghi nhận thời gian / usage</td>
+<td>Sai lệch được phân loại; không cộng công thiếu căn cứ</td>
+</tr>
+<tr>
+<td>Tháng 3 · Đánh giá</td>
+<td>Kiểm tra phục hồi, bảo mật, chi phí và bàn giao; quyết định triển khai tiếp</td>
+<td>Biên bản nghiệm thu và đầu mối vận hành được xác nhận</td>
+</tr>
+</tbody>
+</table>
+<h2>Tiêu chí nghiệm thu đề nghị</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Tiêu chí và bằng chứng cần lưu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhân sự</td>
+<td>Thiếu danh sách bị chặn; tên trùng giữ để xác nhận; chính thức / CTV đúng theo người</td>
+</tr>
+<tr>
+<td>Nghiệp vụ</td>
+<td>Tin nhiều ngày dùng ngày làm; thời lượng và trùng lặp được đối chiếu; dòng nghi vấn không vào tổng</td>
+</tr>
+<tr>
+<td>Truy vết</td>
+<td>Mọi dòng dùng tính công trong tập nghiệm thu có Source ID và giải thích được</td>
+</tr>
+<tr>
+<td>Bàn giao</td>
+<td>5 sheet đúng vai trò; tổng được đối chiếu với mẫu đã gắn nhãn</td>
+</tr>
+<tr>
+<td>Vận hành</td>
+<td>Thử bỏ lỡ lịch, lỗi mạng / quota, tiếp tục phiên, chuyển máy và khôi phục sao lưu</td>
+</tr>
+<tr>
+<td>Giao diện</td>
+<td>Mở được các trang trên desktop / điện thoại; không tràn ngang trong kịch bản kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<h2>Đo lường và phân công</h2>
+<p>Nhân sự chuẩn bị đáp án chuẩn và duyệt kết quả. Kỹ thuật vận hành, xử lý lỗi và giữ bằng chứng; ban quản lý duyệt chi phí, dữ liệu và mức chấp nhận. Người thực hiện không tự gắn nhãn mọi kết quả AI là đúng.</p>
+<p>Theo dõi: tỷ lệ đúng người–ngày–loại–thời lượng trên tập đã gắn nhãn; số dòng còn nghi vấn; số sai lệch cộng công; phút xử lý mỗi kỳ; số tin bỏ lỡ; số lần lỗi; chi phí API / phiên và tổng pilot. Mục tiêu định lượng cần chốt sau baseline, không công bố phần trăm chính xác hoặc ROI chưa được đo.</p>
+<p><strong>Dừng / điều chỉnh</strong> khi phát hiện truy cập trái phép, gửi dữ liệu chưa được duyệt, sai lệch công không giải thích được, thiếu nguồn quan trọng hoặc vượt ngân sách được phép.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>12 / 13</span></footer></section><section class="report-page source" id="page-13"><div class="page-top"><span>ATTENDSIFT AI / HỒ SƠ PILOT</span><span>V2.0 · 21.10.2026</span></div><h1>11 · Thiết kế và nguồn tham khảo</h1>
+<h2>Nguyên tắc sắp xếp website</h2>
+<p>Tham khảo Linear về tổ chức công việc theo giai đoạn và Notion về đưa nhiệm vụ cùng thông tin liên quan vào một không gian. Áp dụng cho AttendSift AI: hành động chính rõ, quy trình ba bước ở Tổng quan, bảng đối chiếu có trọng tâm, chi tiết mở khi cần và các khối cuối trang cân bằng. Đây là diễn giải thiết kế, không sao chép giao diện hoặc tuyên bố “top 2” theo một bảng xếp hạng. [S1, S2]</p>
+<p>Giữ nền sáng, chữ tối, vàng nhận diện <code>#FFCC00</code>; mô hình 3D tiếp tục làm điểm nhấn. Giữ nguyên các trang nghiệp vụ và ranh giới backend. Hồ sơ đề án được bàn giao riêng, không công khai ngân sách qua một route mới của ứng dụng.</p>
+<h2>Tài liệu chính thức được đối chiếu</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nguồn và mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><a href="https://linear.app/features">Linear Features</a> — tổ chức luồng công việc</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://www.notion.com/en-gb/help/guides/getting-started-with-projects-and-tasks">Notion Projects &amp; Tasks</a> — cấu trúc nhiệm vụ và ngữ cảnh</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://developer.chatwork.com/reference/get-rooms-room_id-messages">Chatwork Get Messages</a> — giới hạn 100 tin</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><a href="https://developers.openai.com/api/docs/pricing">OpenAI API Pricing</a> — API tính theo dịch vụ / mức sử dụng</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API Pricing</a> — free / paid, model và quota</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a> — điều kiện dữ liệu với Unpaid Services</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><a href="https://vercel.com/docs/plans/hobby">Vercel Hobby Plan</a> — phạm vi sử dụng gói hosting</td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn online được truy cập trong đợt biên soạn ngày 21/10/2026; giá và điều khoản cần kiểm tra lại lúc mua / triển khai. Nguồn nội bộ: README, kiến trúc, schema, dịch vụ export / registry / validation, tài liệu retention và báo cáo EXE trong repository. PDF tham chiếu: <code>He_thong_cham_cong_Chatwork_User_System_Data_Flow.pdf</code>, 17 trang; ảnh ngân sách / mục lục do người đề xuất cung cấp.</p>
+<h2>Các điểm cần chốt khi phê duyệt</h2>
+<p>Môi trường dữ liệu chính; danh sách nhân viên và người có quyền duyệt; nhà cung cấp AI; baseline và ngưỡng nghiệm thu; ngân sách API / hạ tầng thực tế; người quản lý khóa, sao lưu và sự cố. Phần 700.000 VNĐ chưa phân bổ chỉ được giải ngân khi có hạng mục và phê duyệt bổ sung.</p>
+<p><strong>Đầu ra hồ sơ:</strong> bản Markdown có thể quản lý phiên bản, HTML để xem / in, PDF để trình duyệt và Word để chỉnh sửa. Các sơ đồ mô tả hệ thống, không chứa token hoặc dữ liệu nhân sự thật.</p><footer class="footer"><span>ĐẶNG GIA KHÁNH / BỘ PHẬN AI · PHỤC VỤ XEM XÉT NỘI BỘ</span><span>13 / 13</span></footer></section><button class="print-button" onclick="window.print()">In / Xuất PDF</button></body></html>

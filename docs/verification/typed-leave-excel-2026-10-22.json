@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-22",
+  "scope": "Typed leave reconciliation and five-sheet Excel layout",
+  "tests": {
+    "passed": 560,
+    "skipped": 1
+  },
+  "checks": [
+    "documentation",
+    "release_encoding",
+    "repository_layout",
+    "release_audit",
+    "synthetic_workbook_structure_and_totals"
+  ],
+  "synthetic_workbook": {
+    "sheets": 5,
+    "tables": 6,
+    "annual_days": 3,
+    "unpaid_days": 0.5
+  },
+  "production_deployed": false,
+  "exe_rebuilt": false,
+  "source_sha256": {
+    "src/services/analysis_revision.py": "4bbac4c03e095fa2f497e465482c281a843511e0ae1ca35263fb835b75d4cd76",
+    "src/services/event_policy.py": "0426a2c5a2148838ec3a0bae808318041d70745228f577ad2d987e6edd85bc10",
+    "src/services/personnel_policy.py": "943de2faaa31d75a3ac25f882c79527cb6d66460c5838c7ecd75f89985128506",
+    "src/services/source_reconciliation.py": "cca5d2068bb59baf61ca53411e2f7737f512eafff33306fe1447b45e234bcffe",
+    "src/utils/excel_export.py": "f9682cc654fa1d995f8c4f135f389ced02cb723368bce5bcbe75ca794406dccb",
+    "src/utils/workbook_style.py": "2d8cbe8925964893d94db2a09037d2b5488604fcb108385df4d5c9ca3790c9af",
+    "tests/test_excel_roster_completeness.py": "1b10f2a35fc2062920a693411f7e67002963a6ac5c7b44b9e1e23a2a9ddd5306",
+    "tests/test_export_service.py": "b4b97e8f0fa9531f8c542d03cc20412638934950329281402c85c55e50c921d7",
+    "tests/test_typed_leave_and_workbook_layout.py": "6b54077a87e6e554ea33de92ea024a434b0b1c348d58ad3be2ec97409afaab15",
+    "docs/BUSINESS_RULES.md": "7435272abf76e5233baa45c1e184c3a307fb18c199ba675ec344bbed938e1548"
+  }
+}

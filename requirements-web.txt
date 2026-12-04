@@ -1,0 +1,2 @@
+# pip entry point for web development; canonical cloud dependencies are at root.
+-r requirements.txt

@@ -1,0 +1,16 @@
+{
+  "exe_sha256": "8c3efcf2286d94cd778effa5d403d4bdb8ba08f7d00115cd2e9bac2970a55d63",
+  "runtime_passed": true,
+  "desktop_passed": true,
+  "tests_passed": true,
+  "source_tests_passed": 542,
+  "source_tests_skipped": 1,
+  "browser_passed": true,
+  "analysis_revision": "team-header-date-personnel-scope-v2-20261021",
+  "source_work_date_header_regression": true,
+  "per_person_ctv_scope": true,
+  "official_ot_not_duplicated": true,
+  "owner_confirmed_1hh_is_60_minutes": true,
+  "uninitialized_roster_blocked": true,
+  "roster_transfer_ui_verified": true
+}

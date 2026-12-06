@@ -1,4 +1,77 @@
-<h1 align="center"><img src="docs/images/brand/banner-vi.png" alt="AttendSift AI — Từ tin nhắn Chatwork đến bảng chấm công có thể đối chiếu. AI trích xuất, quy tắc kiểm tra, người xác nhận." width="100%"></h1>
+<div align="center">
+
+# AttendSift AI
+
+**Từ tin nhắn Chatwork đến bảng chấm công có thể đối chiếu**
+
+[Bài viết đầy đủ trên Notion](https://www.notion.so/42dadf769ce08138827ae0818b2ec643) · [Hồ sơ tác giả](https://github.com/giakhanh22102004abcd-cmyk) · Vai trò: **Trưởng nhóm**
+
+| **542** | **5** | **2** | **100%** |
+|:---:|:---:|:---:|:---:|
+| kiểm thử đạt | sheet Excel bàn giao | bản: Windows và Cloud | dòng công có Source ID |
+
+</div>
+
+## Tóm tắt
+
+AttendSift AI biến tin nhắn báo công trên Chatwork thành bảng chấm công đối chiếu được. Hệ thống đồng bộ tin nguồn, dùng mô hình ngôn ngữ trích xuất sự kiện theo schema cố định, kiểm tra từng sự kiện bằng luật nghiệp vụ (bằng chứng, ngày, danh tính, thời lượng, trùng lặp), chuyển trường hợp chưa rõ cho người phụ trách xác nhận, rồi xuất Excel 5 sheet. Nguyên tắc: AI trích xuất, quy tắc kiểm tra, con người xác nhận.
+
+## 1. Giới thiệu
+
+**Bài toán.** Tin báo công có thể báo hộ cả nhóm, chứa nhiều người, nhiều ngày, tên thường gọi; ngày gửi khác ngày làm. Nhân sự phải tính công tháng cho cả nhân viên chính thức và cộng tác viên.
+
+**Mục tiêu.**
+
+1. Trích xuất sự kiện chấm công theo schema.
+2. Kiểm tra mọi sự kiện trước khi cộng công.
+3. Giữ riêng trường hợp nghi vấn.
+4. Bàn giao Excel có căn cứ.
+
+## 2. Phương pháp và kiến trúc
+
+- **Đồng bộ:** Chatwork API → SQLite/PostgreSQL, không gọi AI.
+- **Snapshot:** tin nhắn và danh sách nhân viên theo phiên.
+- **Trích xuất:** adapter AI, chia lô, checkpoint.
+- **Kiểm tra:** đối chiếu nguồn và luật nghiệp vụ; nghi vấn chuyển người xác nhận.
+
+## 3. Kết quả
+
+| Hạng mục | Kết quả |
+|---|---|
+| Kiểm thử | 542 đạt, 1 bỏ qua (cần PostgreSQL), bản 21/10/2026 |
+| Đầu ra | Excel 5 sheet: tin gốc, chấm công, tổng kết, cần kiểm tra, CTV |
+| Triển khai | EXE Windows và website Cloud |
+
+## 4. Giới hạn và hướng tiếp theo
+
+**Giới hạn.**
+
+- Chưa có benchmark độc lập về độ chính xác trích xuất.
+- Chatwork trả tối đa 100 tin mỗi lần gọi.
+- Đang ở giai đoạn pilot.
+
+**Hướng tiếp theo.**
+
+1. Đánh giá độ chính xác trên dữ liệu đã gán nhãn.
+2. Đo thời gian Nhân sự tiết kiệm.
+3. Cải thiện đồng bộ bù.
+
+## 5. Tài liệu tham khảo
+
+1. Chatwork. *Chatwork API Reference: Get room messages.*
+2. Grishman R. (2015). *Information Extraction.* IEEE Intelligent Systems.
+3. Monarch R. (2021). *Human-in-the-Loop Machine Learning.* Manning.
+4. Amershi S. et al. (2019). *Guidelines for Human-AI Interaction.* CHI.
+
+Đề án: [docs/proposal/DE_AN.md](docs/proposal/DE_AN.md) · Quy tắc nghiệp vụ: [docs/BUSINESS_RULES.md](docs/BUSINESS_RULES.md).
+
+---
+
+## 6. Phụ lục kỹ thuật
+
+Cài đặt, cách dùng, cấu trúc mã nguồn và kiểm thử.
+
+### Tổng quan sản phẩm
 
 AttendSift AI hỗ trợ người phụ trách nhân sự thu thập tin báo công, trích xuất sự kiện bằng AI và kiểm tra với dữ liệu nguồn trước khi xuất Excel. Sản phẩm có bản **Windows Local** và **Cloud**, dùng chung trải nghiệm làm việc với kho dữ liệu riêng.
 
@@ -8,11 +81,11 @@ AttendSift AI hỗ trợ người phụ trách nhân sự thu thập tin báo c�
 
 > **Trạng thái:** triển khai để kiểm chứng và vận hành pilot. Chưa có benchmark độc lập về độ chính xác AI hoặc hiệu quả tiết kiệm thời gian. Kết quả cần được người phụ trách rà soát trước khi sử dụng.
 
-## Nội dung
+### Nội dung
 
 [Giá trị sử dụng](#giá-trị-sử-dụng) · [Quy trình](#quy-trình-sử-dụng) · [Đầu ra](#đầu-ra-bàn-giao) · [Cài đặt](#cài-đặt) · [Kiến trúc](#kiến-trúc-và-luồng-dữ-liệu) · [Kiểm chứng](#kiểm-chứng) · [Tài liệu](#tài-liệu-và-vận-hành)
 
-## Giá trị sử dụng
+### Giá trị sử dụng
 
 Tin báo hộ cả nhóm thường chứa nhiều người, nhiều ngày và tên thường gọi. Ngày gửi có thể khác ngày làm việc; một nhãn “CTV” cũng không đại diện cho mọi người trong báo cáo. AttendSift AI xử lý từng sự kiện trong ngữ cảnh nguồn và giữ dấu vết để đối chiếu.
 
@@ -25,7 +98,7 @@ Tin báo hộ cả nhóm thường chứa nhiều người, nhiều ngày và t�
 | Bàn giao dễ kiểm tra | Excel 5 sheet, kết quả và lịch sử phiên có thể tra lại |
 | Theo dõi trên nhiều thiết bị | Giao diện sáng, điều hướng theo nghiệp vụ, 3D minh họa |
 
-### Ví dụ về nguyên tắc xử lý
+#### Ví dụ về nguyên tắc xử lý
 
 Danh sách giả lập có **Nguyễn Minh Quân** và **Trần Đức Quân**:
 
@@ -41,7 +114,7 @@ Hai dòng đầu được đối chiếu riêng thành 120 và 60 phút theo ng�
 
 Đây là ví dụ quy tắc, không phải phép đo độ chính xác mô hình. Xem [quy tắc nghiệp vụ](docs/BUSINESS_RULES.md) và [test hồi quy](tests/test_public_regressions.py).
 
-## Quy trình sử dụng
+### Quy trình sử dụng
 
 1. **Thiết lập:** cấu hình Chatwork, phòng chấm công và nhà cung cấp AI; kiểm tra kết nối.
 2. **Chuẩn bị nhân sự:** nhập đầy đủ danh sách chính thức, ID và tên thường dùng. Máy mới cần nhập hoặc chuyển danh sách riêng.
@@ -52,7 +125,7 @@ Hai dòng đầu được đối chiếu riêng thành 120 và 60 phút theo ng�
 
 Tổng quan đưa ba thao tác thường dùng lên đầu: **chuẩn bị nhân sự → đồng bộ tin nhắn → đối chiếu và xuất công**. Bảng tổng theo người đọc dữ liệu từ workbook. Hoạt ảnh 3D minh họa luồng dữ liệu, không thể hiện suy nghĩ của mô hình hoặc tự xác nhận công.
 
-## Đầu ra bàn giao
+### Đầu ra bàn giao
 
 | Sheet | Vai trò |
 | --- | --- |
@@ -64,15 +137,15 @@ Tổng quan đưa ba thao tác thường dùng lên đầu: **chuẩn bị nhân
 
 Khoảng lấy tin phục vụ phân tích bắt đầu từ **ngày 15 tháng trước đến cuối tháng được chọn**; chỉ sự kiện thuộc kỳ được tính công. Thay đổi danh sách nhân viên cần tạo phiên mới, không tự sửa báo cáo cũ.
 
-## Cài đặt
+### Cài đặt
 
-### Windows Local — gói EXE
+#### Windows Local — gói EXE
 
 Yêu cầu Windows 10/11 x64. Giải nén toàn bộ gói **chamcongmautrang**, mở **`chamcongmautrang.exe`**. Máy nhận không cần Python. Dùng **`MO_BANG_TRINH_DUYET.bat`** để mở qua trình duyệt; cửa sổ nhúng sử dụng Microsoft Edge WebView2.
 
 Ứng dụng tạo database `data/chamcong.db` cạnh EXE; gói sạch không kèm dữ liệu, danh sách nhân viên hoặc khóa riêng của máy phát hành. Cần Internet khi gọi Chatwork/AI. Khi cập nhật, đóng ứng dụng, sao lưu và làm theo [hướng dẫn bộ Local](docs/BUILD_CHAMCONG_MAU_TRANG.md). ZIP mã nguồn GitHub không chứa EXE.
 
-### Chạy từ mã nguồn
+#### Chạy từ mã nguồn
 
 ```powershell
 git clone https://github.com/giakhanh22102004abcd-cmyk/AttendSift-AI.git
@@ -84,7 +157,7 @@ py -3.11 -m venv .venv
 
 Mở **http://127.0.0.1:8766**. Xem [cài đặt Windows](docs/INSTALL_WINDOWS.md) khi chuyển máy hoặc xử lý môi trường.
 
-### Cloud
+#### Cloud
 
 Website Cloud cần đăng nhập quản trị và cấu hình hosting, PostgreSQL, mã hóa khóa dịch vụ, Chatwork, AI cùng lịch Cron. Có thể bật TOTP theo [hướng dẫn MFA](docs/MFA_SETUP.md). Cách triển khai nằm trong [Cloud Operations](docs/CLOUD_OPERATIONS.md) và [.env.example](.env.example).
 
@@ -98,7 +171,7 @@ Website Cloud cần đăng nhập quản trị và cấu hình hosting, PostgreS
 
 Hai bản **không tự đồng bộ** database hoặc danh sách nhân viên. Chạy Local vẫn có thể gửi nội dung tới API bên ngoài khi phân tích.
 
-## Kiến trúc và luồng dữ liệu
+### Kiến trúc và luồng dữ liệu
 
 ```mermaid
 flowchart LR
@@ -127,7 +200,7 @@ flowchart LR
 
 Python · Flask · SQLite/PostgreSQL · openpyxl · JavaScript/WebGL · PyInstaller. **User Flow, System Flow, Data Flow**, mô hình dữ liệu và phương án pilot nằm trong [đề án](docs/proposal/DE_AN.md).
 
-## Kiểm chứng
+### Kiểm chứng
 
 Bản sửa nghiệp vụ ngày **21/10/2026** có bằng chứng **542 kiểm thử đạt, 1 bỏ qua** do cần PostgreSQL; EXE tương ứng đã qua runtime, cửa sổ WebView2 và các trang nghiệp vụ ở 320/390/1440 px. Kết quả thuộc bản đóng gói được ghi trong [báo cáo kiểm chứng](docs/verification/chamcongmautrang-2026-10-21-phan-loai.json), không phải chứng nhận cho mọi máy Windows hoặc mọi triển khai.
 
@@ -140,7 +213,7 @@ python tools/check_release_encoding.py .
 python tools/release_audit.py .
 ```
 
-### Giới hạn vận hành
+#### Giới hạn vận hành
 
 - Chatwork trả tối đa 100 tin mỗi lần gọi endpoint hiện dùng; đồng bộ bù không bảo đảm khôi phục mọi tin bỏ lỡ. [Tài liệu Chatwork](https://developer.chatwork.com/reference/get-rooms-room_id-messages).
 - Danh sách chính thức thiếu người có thể ảnh hưởng phân nhóm. Tên trùng hoặc bằng chứng mâu thuẫn cần xác nhận.
@@ -148,7 +221,7 @@ python tools/release_audit.py .
 - Mã giao diện tải xuống trình duyệt có thể được xem. Logic xử lý và khóa được giữ phía máy chủ; EXE cũng không bảo đảm chống phân tích mã tuyệt đối.
 - Cloud dọn dữ liệu theo [chính sách 3 tháng](docs/RETENTION_3_MONTHS.md); cần chủ động lưu báo cáo và tổ chức sao lưu.
 
-## Tài liệu và vận hành
+### Tài liệu và vận hành
 
 | Đối tượng | Điểm bắt đầu |
 | --- | --- |

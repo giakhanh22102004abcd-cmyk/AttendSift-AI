@@ -1,3 +1,5 @@
+[![AttendSift AI · Chấm công từ Chatwork · Đặng Gia Khánh](docs/images/portfolio-cover.jpg)](https://giakhanh22102004abcd-cmyk.github.io/#du-an-attend)
+
 # AttendSift AI · Đối chiếu bảng công từ Chatwork
 
 [Portfolio](https://giakhanh22102004abcd-cmyk.github.io/) · [Dự án trên website](https://giakhanh22102004abcd-cmyk.github.io/#du-an-attend) · [Nhật ký dự án](https://app.notion.com/p/AttendSift-AI-c0a9a2d450698389949d014128fe06c3) · [CV PDF](https://giakhanh22102004abcd-cmyk.github.io/assets/Dang-Gia-Khanh-CV.pdf)
@@ -8,13 +10,16 @@
 
 ## Kết quả và phạm vi
 
-| Hạng mục | Kết quả ghi nhận | Căn cứ |
-| --- | --- | --- |
-| Kiểm thử bản ngày 21/10/2026 | **542 đạt, 1 bỏ qua** | [Bản ghi kiểm thử](docs/verification/chamcongmautrang-2026-10-21-phan-loai.json) |
-| Bảng công theo danh sách nhân sự | **5 trang tính** với phần riêng cho cộng tác viên | [Xuất Excel](src/utils/excel_export.py) · [Tạo trang CTV](src/utils/personnel_excel.py) |
-| Trường hợp chưa đủ căn cứ | Tách riêng để nhân sự kiểm tra trước khi cộng công | [Quy tắc nghiệp vụ](docs/BUSINESS_RULES.md) |
+Bản thử nghiệm ngày 21/10/2026 xuất bảng công gồm 5 trang tính khi đã thiết lập danh sách nhân sự. Nhân viên chính thức và cộng tác viên có bảng tổng hợp riêng.
 
-Dự án đang trong giai đoạn thử nghiệm. Nhóm chưa có bộ dữ liệu gán nhãn độc lập để đo độ chính xác trích xuất hoặc số giờ thực tế tiết kiệm được. Người phụ trách nhân sự duyệt kết quả trước khi sử dụng.
+| Nội dung | Số lượng |
+| --- | ---: |
+| [Kiểm thử đạt](docs/verification/chamcongmautrang-2026-10-21-phan-loai.json) | **542** |
+| Kiểm thử bỏ qua | 1 |
+| [Trang tính chung](src/utils/excel_export.py) | 4 |
+| [Trang dành cho cộng tác viên](src/utils/personnel_excel.py) | 1 |
+
+Theo [quy tắc nghiệp vụ](docs/BUSINESS_RULES.md), các dòng thiếu căn cứ được tách riêng chờ nhân sự duyệt. Nhóm chưa đo độ chính xác trích xuất trên dữ liệu gán nhãn độc lập hoặc thời gian tiết kiệm khi chốt công.
 
 ## Cách kiểm chứng
 
@@ -56,13 +61,13 @@ Khi đồng bộ Chatwork, ứng dụng chỉ lấy và lưu tin. Khi người d
 
 Khoảng lấy tin bắt đầu từ ngày 15 tháng trước đến cuối tháng đang xét. Chỉ sự kiện thuộc kỳ mới được tính. [API Chatwork](https://developer.chatwork.com/reference/get-rooms-room_id-messages) giới hạn số tin mỗi lượt, vì vậy cần kiểm tra khoảng thời gian đã đồng bộ trước khi chốt kỳ.
 
-| Trang tính | Vai trò |
+| Trang tính | Nội dung |
 | --- | --- |
-| `1_TIN_NHAN_GOC` | Tin nguồn, thời gian gửi, mã tin nhắn |
-| `2_CHAM_CONG` | Chi tiết nhân viên chính thức |
-| `3_TONG_KET` | Tổng hợp nhân viên chính thức |
-| `4_CAN_KIEM_TRA` | Trường hợp cần rà soát, chưa tính vào tổng công |
-| `5_CTV` | Chi tiết và tổng hợp riêng cho CTV |
+| `1_TIN_NHAN_GOC` | Mã tin, nội dung và giờ gửi |
+| `2_CHAM_CONG` | Bảng công nhân viên chính thức |
+| `3_TONG_KET` | Tổng công theo nhân viên |
+| `4_CAN_KIEM_TRA` | Dòng chờ duyệt, chưa cộng công |
+| `5_CTV` | Chi tiết và tổng công của CTV |
 
 ## Chạy thử trên Windows
 
@@ -94,23 +99,27 @@ Ca kiểm thử PostgreSQL cần cơ sở dữ liệu thử riêng qua `CHAMCONG
 
 ## Triển khai và tài liệu
 
-| Thành phần | Windows Local | Cloud |
+| Thành phần | Windows | Cloud |
 | --- | --- | --- |
-| Giao diện | EXE / trình duyệt localhost | Trình duyệt máy tính / điện thoại |
-| Lưu trữ | SQLite tại máy | PostgreSQL phía máy chủ |
-| Lịch đồng bộ | Windows Task Scheduler khi được đăng ký | Vercel Cron khi được cấu hình |
-| Dữ liệu và cấu hình | Riêng máy Local | Riêng môi trường Cloud |
-| Lưu giữ | Người vận hành quản lý sao lưu | Có chính sách dọn dữ liệu 3 tháng lịch |
+| Giao diện | EXE, trình duyệt | Web, di động |
+| Dữ liệu | SQLite | PostgreSQL |
+| Đồng bộ | Task Scheduler | Vercel Cron |
+| Lưu trữ | Người dùng sao lưu | 3 tháng lịch |
 
-Hai bản lưu dữ liệu riêng. Bản cục bộ vẫn có thể gửi nội dung tin tới dịch vụ AI khi người dùng phân tích. Kiểm tra quyền truy cập, phạm vi dữ liệu và chính sách lưu trữ trước khi dùng với dữ liệu nội bộ.
+Hai bản lưu dữ liệu và cấu hình riêng. Bản Windows mở trình duyệt trên máy cục bộ và yêu cầu người vận hành chủ động sao lưu. Cần đăng ký tác vụ Windows hoặc cấu hình Vercel Cron để bật đồng bộ định kỳ. Bản Cloud dọn dữ liệu theo chính sách lưu giữ ba tháng lịch.
 
-| Đối tượng | Điểm bắt đầu |
+Ngay cả khi chạy cục bộ, nội dung tin nhắn có thể được gửi đến dịch vụ AI để phân tích. Cần kiểm tra quyền truy cập và phạm vi dữ liệu trước khi sử dụng.
+
+### Tài liệu theo vai trò
+
+| Vai trò | Tài liệu |
 | --- | --- |
-| Ban quản lý / người duyệt | [Đề án PDF](docs/proposal/DE_AN_ATTENDSIFT_AI.pdf) · [Word chỉnh sửa](docs/proposal/DE_AN_ATTENDSIFT_AI.docx) |
-| Người phụ trách chấm công | [Hướng dẫn Windows](docs/INSTALL_WINDOWS.md) · [Mẫu báo công](docs/MAU_BAO_CAO_CHAM_CONG.md) |
-| Kỹ sư triển khai | [Kiến trúc](docs/ARCHITECTURE.md) · [Cloud](docs/CLOUD_OPERATIONS.md) · [Kiểm thử](docs/TESTING.md) |
-| Người phụ trách bảo mật | [Bảo mật](SECURITY.md) · [Quyền riêng tư](docs/PRIVACY_AND_SECURITY.md) · [Ranh giới mã nguồn online](docs/ONLINE_CODE_PRIVACY.md) |
-| Toàn bộ tài liệu | [Mục lục](docs/README.md) · [Changelog](CHANGELOG.md) · [Đóng góp](CONTRIBUTING.md) |
+| Quản lý | [Đề án PDF](docs/proposal/DE_AN_ATTENDSIFT_AI.pdf) · [Bản Word](docs/proposal/DE_AN_ATTENDSIFT_AI.docx) |
+| Nhân sự | [Cài Windows](docs/INSTALL_WINDOWS.md) · [Mẫu báo công](docs/MAU_BAO_CAO_CHAM_CONG.md) |
+| Kỹ thuật | [Kiến trúc](docs/ARCHITECTURE.md) · [Cloud](docs/CLOUD_OPERATIONS.md) · [Kiểm thử](docs/TESTING.md) |
+| Bảo mật | [Bảo mật](SECURITY.md) · [Quyền riêng tư](docs/PRIVACY_AND_SECURITY.md) · [Mã nguồn](docs/ONLINE_CODE_PRIVACY.md) |
+
+[Mục lục tài liệu](docs/README.md) · [Nhật ký thay đổi](CHANGELOG.md) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
 
 [Kiến trúc và quy trình trong tài liệu gốc](https://github.com/giakhanh22102004abcd-cmyk/AttendSift-AI/blob/8e283a26d2b0e8a7f78453306e3547b2d151356e/README.md#kiến-trúc-và-luồng-dữ-liệu) · [Hướng dẫn tiếng Anh](README_EN.md) · [Quyết định về giấy phép](LICENSE_DECISION.md)
 

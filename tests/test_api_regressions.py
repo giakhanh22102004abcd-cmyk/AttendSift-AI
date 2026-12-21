@@ -76,7 +76,7 @@ def test_ai_transport_error_is_redacted(api):
     assert 'SECRET-TRANSPORT-KEY' not in response.get_data(as_text=True)
 
 
-def test_invalid_room_keeps_previous_chatwork_settings(api):
+def test_invalid_room_keeps_previous_chatwork_settings(api, desktop_test_secrets):
     app, client, headers, _ = api
     config = app.extensions['services']['config']
     config.set('chatwork_api_key', 'old-fake-key')

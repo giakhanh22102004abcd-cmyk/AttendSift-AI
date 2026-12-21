@@ -147,7 +147,7 @@ def test_information_only_export_preserves_source_without_attendance_or_review_r
         workbook.close()
 
 
-def test_export_service_filters_false_attendance_and_keeps_real_overtime(temp_db, tmp_path):
+def test_export_service_filters_false_attendance_and_keeps_real_overtime(temp_db, tmp_path, desktop_test_secrets):
     from pathlib import Path
     from unittest.mock import Mock, patch
     from openpyxl import load_workbook
@@ -271,7 +271,7 @@ def test_actual_attendance_claims_are_not_silently_excluded(body):
 
 
 
-def test_month_without_any_attendance_still_exports_source_messages(temp_db, tmp_path):
+def test_month_without_any_attendance_still_exports_source_messages(temp_db, tmp_path, desktop_test_secrets):
     """A month of mere announcements must not block Export Excel."""
     from pathlib import Path
     from unittest.mock import Mock, patch

@@ -16,7 +16,7 @@ class TestSyncService:
     """Test sync service"""
 
     @pytest.fixture
-    def sync_service(self, temp_db, tmp_path):
+    def sync_service(self, temp_db, tmp_path, desktop_test_secrets):
         """Create sync service instance"""
         return SyncService(
             db=temp_db,
@@ -102,7 +102,7 @@ class TestSyncConcurrency:
     """Test sync concurrency handling"""
 
     @pytest.fixture
-    def sync_service(self, temp_db, tmp_path):
+    def sync_service(self, temp_db, tmp_path, desktop_test_secrets):
         """Create sync service instance"""
         return SyncService(
             db=temp_db,

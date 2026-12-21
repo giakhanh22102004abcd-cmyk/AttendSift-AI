@@ -1,4 +1,5 @@
 import copy
+import os
 from datetime import datetime
 import json
 from pathlib import Path
@@ -39,6 +40,11 @@ def test_chatwork_rate_limit_retry_preserves_error_semantics():
 
 
 def test_dpapi_not_plaintext_and_other_user_error(temp_db):
+    if os.name != "nt":
+        with pytest.raises(SecretError, match="Windows"):
+            ConfigRepository(temp_db).set("chatwork_api_key", "fake-secret-test")
+        assert not SecretStore(temp_db.db_path).path.exists()
+        return
     repo=ConfigRepository(temp_db);repo.set('chatwork_api_key','fake-secret-test')
     assert repo.get('chatwork_api_key')=='fake-secret-test'
     assert b'fake-secret-test' not in SecretStore(temp_db.db_path).path.read_bytes()
@@ -48,7 +54,7 @@ def test_dpapi_not_plaintext_and_other_user_error(temp_db):
         assert not public['has_api_key'] and public['key_error']
 
 
-def test_migration_preserves_legacy_and_moves_secret(temp_db):
+def test_migration_preserves_legacy_and_moves_secret(temp_db, desktop_test_secrets):
     repo=MessageRepository(temp_db)
     repo.save_message('old','r',1,'Người thử nghiệm','Giữ lịch sử','2026-09-01T10:00:00+07:00')
     with temp_db._get_connection() as c:
@@ -63,7 +69,7 @@ def test_migration_preserves_legacy_and_moves_secret(temp_db):
         assert c.execute("SELECT count(*) FROM config WHERE key='chatwork_api_key'").fetchone()[0]==0
 
 
-def test_backup_has_no_keys_and_invalid_restore_keeps_data(temp_db,tmp_path):
+def test_backup_has_no_keys_and_invalid_restore_keeps_data(temp_db,tmp_path, desktop_test_secrets):
     repo=ConfigRepository(temp_db);repo.set('chatwork_api_key','fake-secret');repo.set('marker','before')
     service=ConfigService(temp_db,repo,ActionEventRepository(temp_db),str(tmp_path))
     path=service.create_backup()['backup_path']
@@ -203,7 +209,7 @@ def test_chatwork_error_not_empty_success(status):
         with pytest.raises(ChatworkAPIError):adapter.get_recent_messages('r')
 
 
-def test_api_host_origin_csrf_and_secret_redaction(tmp_path):
+def test_api_host_origin_csrf_and_secret_redaction(tmp_path, desktop_test_secrets):
     from src.app.server import create_app
     app=create_app(str(tmp_path));client=app.test_client()
     key='FAKE-API-KEY-AUDIT'

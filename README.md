@@ -23,6 +23,15 @@ Theo [quy tắc nghiệp vụ](docs/BUSINESS_RULES.md), các dòng thiếu căn 
 
 ## Cách kiểm chứng
 
+Chạy bốn ca kiểm thử với nhân sự giả lập trong môi trường ảo Python 3.12 đã kích hoạt. Các ca này kiểm tra cách phân biệt tên trùng, xử lý tin nhắn và xuất bảng tính, không cần tài khoản Chatwork.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q tests/test_public_regressions.py
+```
+
+Các kiểm thử nghiệp vụ cần lưu khóa giả dùng bộ nhớ tạm trên Linux và macOS. Trên Windows, bộ kiểm thử dùng DPAPI của hệ điều hành. Ứng dụng thực tế vẫn yêu cầu Windows cho kho khóa cục bộ.
+
 1. Mở bản ghi ngày 21/10 và đọc `source_tests_passed`, `source_tests_skipped`. [Hướng dẫn kiểm thử](docs/TESTING.md) cũng lưu kết quả của lần chạy cũ hơn, ngày 18/10. Mỗi lần chạy có bộ kiểm thử và môi trường riêng.
 2. Đọc [bước kiểm tra dữ liệu](src/services/validation.py) và [đối chiếu tin gốc](src/services/source_reconciliation.py). Trong [bộ kiểm thử hồi quy](tests/test_public_regressions.py), xem cách xử lý khi một tin nhắn chứa nhiều sự kiện.
 3. Đối chiếu [trình xuất báo cáo](src/services/export_service.py) với [phần đọc lại bảng tính](src/app/workbook_view.py). Bốn trang đầu chứa dữ liệu chung. Khi dùng danh sách nhân sự, ứng dụng thêm trang thứ năm cho cộng tác viên.

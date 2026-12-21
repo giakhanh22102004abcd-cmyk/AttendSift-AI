@@ -9,7 +9,7 @@ from src.scheduler.timing import TZ, due_slot
 from src.utils.locking import BusyError
 
 
-def test_recover_yesterday_before_today_schedule_and_retry_after_offline(temp_db,tmp_path):
+def test_recover_yesterday_before_today_schedule_and_retry_after_offline(temp_db,tmp_path, desktop_test_secrets):
     config=ConfigRepository(temp_db);messages=MessageRepository(temp_db)
     config.set('chatwork_api_key','FAKE-RECOVERY-KEY');config.set('chatwork_room_id','r')
     config.set('sync_hour',14);config.set('sync_minute',30)
@@ -46,7 +46,7 @@ def test_background_sync_exit_code_requests_windows_retry(tmp_path):
         assert launcher.main()==0
 
 
-def test_next_day_login_collects_after_yesterdays_success_then_keeps_daily_time(temp_db,tmp_path):
+def test_next_day_login_collects_after_yesterdays_success_then_keeps_daily_time(temp_db,tmp_path, desktop_test_secrets):
     config=ConfigRepository(temp_db);messages=MessageRepository(temp_db)
     config.set('chatwork_api_key','FAKE-LOGIN-KEY');config.set('chatwork_room_id','r')
     config.set('sync_hour',14);config.set('sync_minute',30)

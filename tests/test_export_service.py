@@ -14,7 +14,7 @@ TEMPLATE=Path(__file__).resolve().parents[1]/'templates'/'template.xlsx'
 
 
 @pytest.fixture
-def service(temp_db,tmp_path):
+def service(temp_db,tmp_path, desktop_test_secrets):
     config=ConfigRepository(temp_db)
     config.set('chatwork_room_id','test-room')
     config.set('ai_api_key','fake-development-key')

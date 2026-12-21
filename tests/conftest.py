@@ -137,3 +137,24 @@ def sample_ai_results():
 def isolate_user_downloads(monkeypatch, tmp_path):
     """Never write regression-test Excel files to the real user's Downloads."""
     monkeypatch.setattr('src.services.export_service.user_downloads_dir', lambda: tmp_path / 'Downloads')
+
+
+@pytest.fixture
+def desktop_test_secrets(monkeypatch):
+    """Keep synthetic keys in memory for business logic tests outside Windows.
+
+    Windows CI exercises the real DPAPI. Only the tests requesting this fixture
+    get a temporary stand-in, and the credential file contains opaque handles.
+    """
+    if os.name == "nt":
+        return
+    values = {}
+
+    def store(data, decrypt=False):
+        if decrypt:
+            return values[data]
+        handle = os.urandom(32)
+        values[handle] = data
+        return handle
+
+    monkeypatch.setattr("src.utils.security.dpapi", store)

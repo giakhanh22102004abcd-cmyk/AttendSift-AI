@@ -22,6 +22,7 @@ from .mfa import configured_secret, matching_step, policy_digest, secret_digest
 from .asset_policy import PUBLIC_LOGIN_ASSETS, WORKSPACE_ASSETS
 from src.adapters.ai_adapters import create_ai_adapter, AIHTTPError, AIResponseError, PROPERTIES
 from src.adapters.chatwork_adapter import ChatworkAdapter, ChatworkAPIError
+from src.services.analysis_run import analysis_run
 from src.services.identity_context import identity_hints, repair_identity_evidence, align_event_identities
 from src.services.validation import validate_set
 from src.services.analysis_revision import ANALYSIS_REVISION
@@ -47,6 +48,7 @@ def period(month, year, raw=False):
     return start, end
 
 
+@analysis_run()
 def finalize(raw_events, snapshot, month, year, sid, employee_aliases=None, employee_registry=None):
     events = copy.deepcopy(raw_events)
     from src.services.source_reconciliation import reconcile_explicit_records
@@ -86,6 +88,10 @@ def finalize(raw_events, snapshot, month, year, sid, employee_aliases=None, empl
             classify(event, employee_registry, snapshot)
         from src.services.source_reconciliation import deduplicate_verified_ot
         deduplicate_verified_ot(events)
+        from src.services.source_evidence import require_source_evidence
+        require_source_evidence(events, snapshot, month, year, employee_registry)
+        for index, event in enumerate(events, 1):
+            event.setdefault('event_id', f'EVT{index:05d}')
     kept = [event for event in events if not event.get('is_excluded')]
     validate_set(kept, snapshot, month, year)
     for event in kept:

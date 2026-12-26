@@ -1,5 +1,26 @@
 # Quy tắc chấm công được triển khai (không phải quy định pháp luật)
 
+## Cập nhật ngày 27/12/2026: dòng công phải có bằng chứng trong tin
+
+Khi đã thiết lập danh sách nhân viên, một dòng chỉ được cộng công khi chính tin nguồn nói tới việc đó, số phút đó và ngày đó. Không đủ thì dòng chờ kiểm tra; ứng dụng không tự sửa số của câu mình không hiểu và không tự xóa dòng của AI. Phiên cũ giữ nguyên kết quả, tạo phiên mới để dùng quy tắc này. Kết quả đo và lý do: [khi AI đọc sai một tin](DO_LOI_AI.md).
+
+| Đầu vào | Quy tắc |
+|---|---|
+| “2 tiếng rưỡi”, “nửa tiếng”, “từ 18h đến 20h”, “2h 30p” | Đọc thành 150, 30, 120 và 150 phút |
+| “OT 2h - 3h”, “OT 20h-1h”, “gần 2 tiếng”, “OT 20h” | Chờ kiểm tra: chưa rõ là thời lượng nào |
+| “làm thêm 2 tiếng” | Là lời báo tăng ca, như “OT 2h” |
+| “(14/10)”, “thứ 4 14/10”, “ngày 14.10”, “ngày 14 tháng 10” | Đọc thành ngày 14/10 khi đứng ngay sau thời lượng, ngay sau chữ OT hoặc ở tiêu đề nhóm |
+| “OT 2h cho đơn 12/10”, “OT 2h bù 12/10” | 12/10 không phải ngày làm; chờ kiểm tra ngày |
+| “Hôm nay”, “tối nay” trong tin gửi từ 0 giờ đến trước 5 giờ | Chờ kiểm tra ngày: thường là ca vừa xong của hôm trước |
+| Tăng ca ghi ngày sau ngày gửi tin | Chờ kiểm tra: có thể là kế hoạch, chưa phải giờ đã làm |
+| “OT 2h ngày 14/10 và 15/10” mà mới có dòng cho ngày 14 | Chờ kiểm tra: còn một ngày chưa có dòng |
+| “Sửa lại…”, “đính chính” | Chờ kiểm tra số cuối cùng |
+| Tin nhắc một nhân viên trong câu báo công nhưng chưa có dòng | Thêm một dòng chờ kiểm tra cho người đó, chưa cộng công |
+| Dự kiến, đăng ký, xin tăng ca, câu hỏi, con số tổng | Không phải giờ đã làm; không tạo dòng. AI vẫn tạo dòng thì dòng đó chờ kiểm tra |
+| “Chị An duyệt cho Bình OT 2h”, “An nhờ Bình OT 2h” | Người làm là Bình. Dòng ghi An thì chờ kiểm tra |
+| Câu chỉ AI đọc được mà có chữ như “chắc”, “không”, “thay”, “tối đa” | Chờ kiểm tra: những chữ này có thể đổi nghĩa cả câu |
+| Tên lạ có chữ viết thường, như “An định” | Chưa chắc là tên người; chờ kiểm tra, không tự xếp vào CTV |
+
 ## Cập nhật ngày 22/10/2026: nghỉ có loại và định dạng Excel
 
 Khi đã thiết lập danh sách nhân viên, yêu cầu ngôi thứ nhất ghi rõ ngày và loại `phép năm` hoặc `không lương` được đối chiếu người gửi rồi ghi vào đúng cột. Khoảng ngày được tách theo từng ngày; sáng/chiều được ghi 0,5 ngày. Tin không rõ loại nghỉ hoặc xin nghỉ theo giờ vẫn cần kiểm tra, không tự suy ra nghỉ không lương. Quy tắc này thay thế cách giữ mọi tin phép năm làm tin nguồn trong chế độ có danh sách nhân viên; chế độ cũ không có danh sách vẫn giữ nguyên.

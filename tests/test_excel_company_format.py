@@ -8,7 +8,7 @@ from tests.test_typed_leave_and_workbook_layout import ROSTER, message
 
 
 def test_company_format_and_moved_ids_preserve_formulas_and_cached_totals():
-    sources=[message('Team Demo: ngày 8/10\nLan Demo OT 3h30\nAn Demo (CTV) OT 1h30')]
+    sources=[message('Team Demo: ngày 8/10\nLan Demo OT 3h30\nAn Demo (CTV) OT 1h30',sent='2026-10-08T20:00:00+07:00')]
     events=finalize([],sources,10,2026,'DEMO',employee_registry=ROSTER)
     original_events=deepcopy(events)
     original_sources=deepcopy(sources)
@@ -84,7 +84,7 @@ def test_company_format_and_moved_ids_preserve_formulas_and_cached_totals():
 
 def test_compact_display_keeps_full_source_and_paid_break_out_of_ctv():
     sources=[message('Em xin phép về sớm 30 phút không làm bù.'),
-             message('Team Demo: ngày 9/10\nLan Demo OT 1h30\nAn Demo (CTV) OT 2h','DEMO-M2')]
+             message('Team Demo: ngày 9/10\nLan Demo OT 1h30\nAn Demo (CTV) OT 2h','DEMO-M2','2026-10-09T20:00:00+07:00')]
     events=finalize([],sources,10,2026,'DEMO',employee_registry=ROSTER)
     long_reason='Lý do giả lập để kiểm tra cách hiển thị ' * 12
     for event in events:

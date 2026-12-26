@@ -10,7 +10,7 @@
 
 ## Kết quả và phạm vi
 
-Bản thử nghiệm ngày 21/10/2026 xuất bảng công gồm 5 trang tính khi đã thiết lập danh sách nhân sự. Nhân viên chính thức và cộng tác viên có bảng tổng hợp riêng.
+Bản thử nghiệm ngày 21/10/2026 xuất bảng chấm công gồm 5 trang tính khi đã thiết lập danh sách nhân sự. Nhân viên chính thức và cộng tác viên có bảng tổng hợp riêng.
 
 | Nội dung | Số lượng |
 | --- | ---: |
@@ -20,6 +20,19 @@ Bản thử nghiệm ngày 21/10/2026 xuất bảng công gồm 5 trang tính kh
 | [Trang dành cho cộng tác viên](src/utils/personnel_excel.py) | 1 |
 
 Theo [quy tắc nghiệp vụ](docs/BUSINESS_RULES.md), các dòng thiếu căn cứ được tách riêng chờ nhân sự duyệt. Nhóm chưa đo độ chính xác trích xuất trên dữ liệu gán nhãn độc lập hoặc thời gian tiết kiệm khi chốt công.
+
+### Khi AI đọc sai một tin
+
+Ứng dụng được thử với các tin giả lập mà câu trả lời của AI bị cố ý làm sai một chỗ: thiếu người, sai số phút, sai ngày, gán nhầm, bịa thêm người, hoặc coi lời xin là giờ đã làm. Bảng dưới là tỉ lệ tin có cái sai lọt vào bảng công, hoặc mất giờ công mà không ai được nhắc.
+
+| Tin giả lập, ngày 27/12/2026 | Dùng thẳng AI | Bản trước | Bản này |
+| --- | ---: | ---: | ---: |
+| Câu theo mẫu (4.854 tin) | 83,5% | 0,1% | **0** |
+| Câu nói tự do (7.200 tin) | 100% | 46,8% | **0** |
+| Câu nói tự do để riêng (4.800 tin) | 100% | 63,1% | **0** |
+| Dự định, câu hỏi, hai người (2.600 tin) | 100% | 21,5% | **0** |
+
+Những tin chưa đủ căn cứ thì chờ người duyệt. Phép đo dùng AI mô phỏng, nên nó nói về lưới an toàn của ứng dụng chứ không nói về độ chính xác của một mô hình. [Cách đo, luật mới và giới hạn](docs/DO_LOI_AI.md).
 
 ## Cách kiểm chứng
 

@@ -3,6 +3,8 @@ import re
 import unicodedata
 import hashlib
 
+from .analysis_run import once
+
 
 def name_key(value):
     value=value.replace('Đ','D').replace('đ','d')
@@ -36,6 +38,10 @@ def sender_name(value):
 
 
 def identity_hints(snapshot):
+    return once(lambda: _identity_hints(snapshot), 'identity_hints', owner=snapshot)
+
+
+def _identity_hints(snapshot):
     found={}
     for message in snapshot:
         name=sender_name(message.get('name'))

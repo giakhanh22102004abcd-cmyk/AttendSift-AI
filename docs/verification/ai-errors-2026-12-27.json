@@ -1,0 +1,1002 @@
+{
+ "date": "2026-12-27",
+ "what": "AI mô phỏng, mỗi tin sai đúng một chỗ, đi qua nguyên đường ống ExportService.analyze",
+ "command": "python -B tools/measure_ai_errors.py --per-cell 100 [--set held-out]",
+ "before": {
+  "commit": "f5b8a54",
+  "dev": {
+   "set": "dev",
+   "seed": 1,
+   "messages": 17754,
+   "app": {
+    "documented": {
+     "wrong_date": {
+      "fixed": 500,
+      "flagged": 248,
+      "leaked": 0
+     },
+     "wrong_person": {
+      "fixed": 529,
+      "flagged": 228,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 547,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 518,
+      "flagged": 375,
+      "leaked": 7
+     },
+     "repeated_row": {
+      "fixed": 449,
+      "flagged": 300,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 553,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 0
+     }
+    },
+    "free": {
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 600,
+      "leaked": 600
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 704,
+      "leaked": 496
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 823,
+      "leaked": 377
+     },
+     "extra_person": {
+      "fixed": 41,
+      "flagged": 785,
+      "leaked": 374
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 288,
+      "leaked": 912
+     },
+     "none": {
+      "fixed": 221,
+      "flagged": 598,
+      "leaked": 381
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 588,
+      "leaked": 612
+     }
+    },
+    "talk": {
+     "misread": {
+      "fixed": 100,
+      "flagged": 1242,
+      "leaked": 458
+     },
+     "none": {
+      "fixed": 100,
+      "flagged": 1246,
+      "leaked": 454
+     }
+    }
+   },
+   "families": {
+    "free": {
+     "fixed": 262,
+     "flagged": 4386,
+     "leaked": 3752
+    },
+    "talk": {
+     "fixed": 200,
+     "flagged": 2488,
+     "leaked": 912
+    },
+    "no_work_date": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "one_line_groups": {
+     "fixed": 699,
+     "flagged": 1,
+     "leaked": 0
+    },
+    "duration_first": {
+     "fixed": 572,
+     "flagged": 128,
+     "leaked": 0
+    },
+    "shared_name": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "dated_lines": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "team_report": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "own_short_absence": {
+     "fixed": 500,
+     "flagged": 193,
+     "leaked": 7
+    },
+    "not_attendance": {
+     "fixed": 171,
+     "flagged": 29,
+     "leaked": 0
+    },
+    "own_leave": {
+     "fixed": 454,
+     "flagged": 0,
+     "leaked": 0
+    }
+   },
+   "ai_alone": {
+    "documented": {
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 548
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 557
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 547
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 900
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 549
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 753
+     },
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 200
+     }
+    },
+    "free": {
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "none": {
+      "fixed": 1200,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     }
+    },
+    "talk": {
+     "misread": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1800
+     },
+     "none": {
+      "fixed": 1800,
+      "flagged": 0,
+      "leaked": 0
+     }
+    }
+   }
+  },
+  "held-out": {
+   "set": "held-out",
+   "seed": 1,
+   "messages": 12954,
+   "app": {
+    "documented": {
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 449,
+      "flagged": 300,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 518,
+      "flagged": 375,
+      "leaked": 7
+     },
+     "wrong_person": {
+      "fixed": 529,
+      "flagged": 228,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 552,
+      "flagged": 201,
+      "leaked": 0
+     },
+     "wrong_date": {
+      "fixed": 500,
+      "flagged": 248,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 547,
+      "flagged": 200,
+      "leaked": 0
+     }
+    },
+    "free": {
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 244,
+      "leaked": 556
+     },
+     "none": {
+      "fixed": 120,
+      "flagged": 290,
+      "leaked": 390
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 407,
+      "leaked": 393
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 356,
+      "leaked": 444
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 253,
+      "leaked": 547
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 100,
+      "leaked": 700
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 412,
+      "leaked": 388
+     }
+    },
+    "talk": {
+     "none": {
+      "fixed": 100,
+      "flagged": 700,
+      "leaked": 0
+     },
+     "misread": {
+      "fixed": 100,
+      "flagged": 600,
+      "leaked": 100
+     }
+    }
+   },
+   "families": {
+    "free": {
+     "fixed": 120,
+     "flagged": 2062,
+     "leaked": 3418
+    },
+    "no_work_date": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "talk": {
+     "fixed": 200,
+     "flagged": 1300,
+     "leaked": 100
+    },
+    "own_leave": {
+     "fixed": 454,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "not_attendance": {
+     "fixed": 171,
+     "flagged": 29,
+     "leaked": 0
+    },
+    "team_report": {
+     "fixed": 699,
+     "flagged": 1,
+     "leaked": 0
+    },
+    "shared_name": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "dated_lines": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "own_short_absence": {
+     "fixed": 500,
+     "flagged": 193,
+     "leaked": 7
+    },
+    "duration_first": {
+     "fixed": 571,
+     "flagged": 129,
+     "leaked": 0
+    },
+    "one_line_groups": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    }
+   },
+   "ai_alone": {
+    "documented": {
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 200
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 549
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 900
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 557
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 753
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 548
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 547
+     }
+    },
+    "free": {
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "none": {
+      "fixed": 800,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     }
+    },
+    "talk": {
+     "none": {
+      "fixed": 800,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "misread": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     }
+    }
+   }
+  }
+ },
+ "after": {
+  "dev": {
+   "set": "dev",
+   "seed": 1,
+   "messages": 17754,
+   "app": {
+    "documented": {
+     "wrong_date": {
+      "fixed": 500,
+      "flagged": 248,
+      "leaked": 0
+     },
+     "wrong_person": {
+      "fixed": 529,
+      "flagged": 228,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 547,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 518,
+      "flagged": 382,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 549,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 553,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 0
+     }
+    },
+    "free": {
+     "wrong_date": {
+      "fixed": 600,
+      "flagged": 600,
+      "leaked": 0
+     },
+     "wrong_person": {
+      "fixed": 853,
+      "flagged": 347,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 1200,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 800,
+      "flagged": 400,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 899,
+      "flagged": 301,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 1200,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 900,
+      "flagged": 300,
+      "leaked": 0
+     }
+    },
+    "talk": {
+     "misread": {
+      "fixed": 100,
+      "flagged": 1700,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 900,
+      "flagged": 900,
+      "leaked": 0
+     }
+    }
+   },
+   "families": {
+    "free": {
+     "fixed": 6452,
+     "flagged": 1948,
+     "leaked": 0
+    },
+    "talk": {
+     "fixed": 1000,
+     "flagged": 2600,
+     "leaked": 0
+    },
+    "no_work_date": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "one_line_groups": {
+     "fixed": 699,
+     "flagged": 1,
+     "leaked": 0
+    },
+    "duration_first": {
+     "fixed": 572,
+     "flagged": 128,
+     "leaked": 0
+    },
+    "shared_name": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "dated_lines": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "team_report": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "own_short_absence": {
+     "fixed": 600,
+     "flagged": 100,
+     "leaked": 0
+    },
+    "not_attendance": {
+     "fixed": 171,
+     "flagged": 29,
+     "leaked": 0
+    },
+    "own_leave": {
+     "fixed": 454,
+     "flagged": 0,
+     "leaked": 0
+    }
+   },
+   "ai_alone": {
+    "documented": {
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 548
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 557
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 547
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 900
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 549
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 753
+     },
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 200
+     }
+    },
+    "free": {
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     },
+     "none": {
+      "fixed": 1200,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1200
+     }
+    },
+    "talk": {
+     "misread": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 1800
+     },
+     "none": {
+      "fixed": 1800,
+      "flagged": 0,
+      "leaked": 0
+     }
+    }
+   }
+  },
+  "held-out": {
+   "set": "held-out",
+   "seed": 1,
+   "messages": 12954,
+   "app": {
+    "documented": {
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 549,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 518,
+      "flagged": 382,
+      "leaked": 0
+     },
+     "wrong_person": {
+      "fixed": 529,
+      "flagged": 228,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 553,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "wrong_date": {
+      "fixed": 501,
+      "flagged": 247,
+      "leaked": 0
+     },
+     "wrong_amount": {
+      "fixed": 547,
+      "flagged": 200,
+      "leaked": 0
+     }
+    },
+    "free": {
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     },
+     "none": {
+      "fixed": 600,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 600,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     }
+    },
+    "talk": {
+     "none": {
+      "fixed": 100,
+      "flagged": 700,
+      "leaked": 0
+     },
+     "misread": {
+      "fixed": 0,
+      "flagged": 800,
+      "leaked": 0
+     }
+    }
+   },
+   "families": {
+    "free": {
+     "fixed": 1200,
+     "flagged": 4400,
+     "leaked": 0
+    },
+    "no_work_date": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "talk": {
+     "fixed": 100,
+     "flagged": 1500,
+     "leaked": 0
+    },
+    "own_leave": {
+     "fixed": 454,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "not_attendance": {
+     "fixed": 171,
+     "flagged": 29,
+     "leaked": 0
+    },
+    "team_report": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "shared_name": {
+     "fixed": 0,
+     "flagged": 800,
+     "leaked": 0
+    },
+    "dated_lines": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    },
+    "own_short_absence": {
+     "fixed": 600,
+     "flagged": 100,
+     "leaked": 0
+    },
+    "duration_first": {
+     "fixed": 572,
+     "flagged": 128,
+     "leaked": 0
+    },
+    "one_line_groups": {
+     "fixed": 700,
+     "flagged": 0,
+     "leaked": 0
+    }
+   },
+   "ai_alone": {
+    "documented": {
+     "overconfident": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 200
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 549
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 900
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 557
+     },
+     "none": {
+      "fixed": 700,
+      "flagged": 200,
+      "leaked": 0
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 753
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 548
+     },
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 200,
+      "leaked": 547
+     }
+    },
+    "free": {
+     "wrong_amount": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "none": {
+      "fixed": 800,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "repeated_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "wrong_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "wrong_date": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "missing_row": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     },
+     "extra_person": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     }
+    },
+    "talk": {
+     "none": {
+      "fixed": 800,
+      "flagged": 0,
+      "leaked": 0
+     },
+     "misread": {
+      "fixed": 0,
+      "flagged": 0,
+      "leaked": 800
+     }
+    }
+   }
+  }
+ }
+}

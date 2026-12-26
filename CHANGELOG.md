@@ -1,5 +1,17 @@
 # Thay đổi bản chính thức
 
+## Khi AI đọc sai một tin — 27/12/2026
+
+- Đo xem cái sai của AI có lọt vào bảng công không: `tools/measure_ai_errors.py` cho AI mô phỏng trả lời sai đúng một chỗ trên tin giả lập. Trước khi sửa, câu nói tự do lọt 46,8% và 63,1% ở bộ câu để riêng; nay 0 trên 7.200 và 0 trên 4.800. Câu theo mẫu giảm từ 7 tin xuống 0 trên 4.854. Tin về dự định, câu hỏi hoặc nhắc hai người giảm từ 21,5% xuống 0 trên 2.600.
+- Một dòng chỉ được cộng khi tin nguồn nói tới đúng việc, đúng số phút và đúng ngày. Không đủ thì chờ người duyệt.
+- Tin báo công mà chưa có dòng nào thì thêm một dòng chờ kiểm tra, để giờ công không biến mất trong im lặng.
+- Đọc đúng "làm thêm 2 tiếng", "2 tiếng rưỡi", "OT 17h30-19h", "OT 2h 30p", "Oanh: OT 3h", "mỗi bạn 1h30 OT", "(14/10)", "ngày 14.10". Trước đây các câu này bị bỏ qua, bị đọc sai hoặc luôn phải hỏi lại.
+- Hỏi lại tăng ca ghi ngày chưa tới, "hôm nay" trong tin gửi sau nửa đêm, và câu là lời xin, câu hỏi, phủ định hay đã hủy.
+- Người chỉ được nhắc tới ("Chị An duyệt cho Bình OT 2h") không còn được tính giờ thay người làm.
+- Phân tích nhanh hơn: đối chiếu một kỳ 1.500 tin giả lập mất khoảng 13 giây, bản trước mất từ 29 đến 39 giây trên cùng một máy, chưa kể thời gian gọi AI.
+- Nhiều tin hơn phải chờ duyệt so với bản trước. Phiên cũ giữ nguyên kết quả; tạo phiên mới để dùng quy tắc mới. Chưa triển khai lên Vercel và chưa đóng gói lại EXE.
+- Bảng trước/sau, luật mới và giới hạn: [docs/DO_LOI_AI.md](docs/DO_LOI_AI.md).
+
 ## Trang GitHub — 05/12/2026
 
 - Thêm logo, banner đầu README tiếng Việt và tiếng Anh, và ảnh xem trước 1280 × 640 cho repository, theo màu vàng `#ffcc00` và mực `#202632` của giao diện. Nguồn SVG, cách dựng lại và cách đặt ảnh xem trước: [docs/images/brand/README.md](docs/images/brand/README.md).

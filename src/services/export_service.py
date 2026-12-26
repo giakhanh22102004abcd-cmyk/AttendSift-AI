@@ -12,6 +12,7 @@ import pytz
 from ..adapters.ai_adapters import create_ai_adapter, AIAdapterError, AIResponseError
 from ..app.paths import user_downloads_dir
 from .validation import validate_set, NUMBERS
+from .analysis_run import analysis_run
 from .analysis_revision import ANALYSIS_REVISION
 
 Vietnam_TZ = pytz.timezone('Asia/Ho_Chi_Minh')
@@ -145,6 +146,7 @@ class ExportService:
         session['snapshot_data']=json.loads(session['snapshot'])
         return session
 
+    @analysis_run()
     def analyze(self,sid):
         with self.db.operation_lock:
             session=self._session(sid)
@@ -246,6 +248,8 @@ class ExportService:
                         classify(event, roster, snapshot)
                     from .source_reconciliation import deduplicate_verified_ot
                     deduplicate_verified_ot(events)
+                    from .source_evidence import require_source_evidence
+                    require_source_evidence(events,snapshot,session['month'],session['year'],roster)
                 # Context and informational rows cannot cause identity, duplicate
                 # or OT-link errors in the attendance rows kept for this month.
                 validate_set([e for e in events if not e.get('is_excluded')],snapshot,session['month'],session['year'])

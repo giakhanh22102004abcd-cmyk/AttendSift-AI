@@ -2,6 +2,8 @@
 
 ## Python
 
+Kết quả ngày **27/12/2026**: **895 kiểm thử đạt, 4 bỏ qua**, trên Linux, Python 3.11 với `requirements-dev.txt`. Bốn ca bỏ qua cần Pillow hoặc một cơ sở dữ liệu Postgres thử riêng. Kho khóa Windows, cửa sổ desktop và EXE không được kiểm tra trong lần này.
+
 Kết quả ngày **18/10/2026**: **429/429 test đạt**, không có test bị bỏ qua, trên Windows x64/Python 3.11 với dependency dev và desktop đã cài. [Bản ghi kiểm chứng](verification/windows-2026-10-18.json). Kết quả này mô tả bộ test và môi trường tại thời điểm chạy, không phải tỷ lệ chính xác AI.
 
 ```powershell
@@ -10,6 +12,18 @@ python -B -m pytest -q -p no:cacheprovider tests
 ```
 
 Bộ test kiểm tra nguồn, danh tính, nhân sự, xác nhận/loại dòng, kỳ báo cáo và xuất Excel; bổ sung kiểm tra host deployment, dashboard Cloud, hash workbook và thông báo điều kiện tạo phiên. Ví dụ trùng tên và báo hộ nhiều người ở README dựa trên `tests/test_public_regressions.py`. Nếu chỉ cài dependency web, test tùy chọn về `pywebview` sẽ được bỏ qua; job Windows CI yêu cầu thư viện desktop trước khi chạy test.
+
+## Khi AI đọc sai
+
+`tools/measure_ai_errors.py` dựng tin giả lập kèm đáp án, cho AI mô phỏng trả lời sai đúng một chỗ rồi xem cái sai đó có vào bảng công không. Không cần tài khoản nào.
+
+```powershell
+python -B tools/measure_ai_errors.py --per-cell 100
+python -B tools/measure_ai_errors.py --per-cell 100 --set held-out
+python -B -m pytest -q tests/test_source_evidence.py
+```
+
+Bộ kiểm thử chạy một phép đo nhỏ cho cả hai bộ câu và báo lỗi nếu có một tin lọt. Sửa luật đọc tin thì chạy lại cả hai lệnh đo. Bộ `held-out` chỉ dùng để đo: nếu đã nhìn vào đó để sửa mã thì chuyển câu ấy sang `dev` và viết câu mới. [Kết quả ngày 27/12/2026 và giới hạn](DO_LOI_AI.md).
 
 ## Giao diện
 

@@ -90,7 +90,7 @@ def mark_ctv_source_only(event, snapshot):
 # check-in/out instructions, school schedules or being out on company business as
 # claims that paid working time has been lost.
 ATTENDANCE = re.compile(
-    r"(?<!\w)ot(?=\W|\d|$)|tăng\s*ca|làm\s+thêm\s*giờ"
+    r"(?<!\w)ot(?=\W|\d|$)|tăng\s*ca|làm\s+thêm\s*(?:giờ|\d|nửa\s+tiếng|(?:một|hai|ba|bốn|năm|sáu)\s+(?:tiếng|giờ))"
     r"|(?:đi|đến|tới|vào)\s+(?:trễ|muộn)"
     r"|(?:về|ra|nghỉ)\s+sớm"
     r"|\bnghỉ\b|\boff\b|làm\s*bù|bù\s*giờ|bù\s*công",
@@ -160,7 +160,8 @@ def mark_information_only(event, snapshot):
 ANNUAL_LEAVE = re.compile(r'\b(?:phép\s*năm|nghỉ\s+phép)\b', re.I)
 LEAVE_REQUEST = re.compile(r'\b(?:nghỉ|off)\b', re.I)
 ACTIONABLE_ATTENDANCE = re.compile(
-    r'(?<!\w)OT(?=\W|\d|$)|tăng\s*ca|làm\s+thêm\s+giờ'
+    r'(?<!\w)OT(?=\W|\d|$)|tăng\s*ca'
+    r'|làm\s+thêm\s+(?:giờ|\d|nửa\s+tiếng|(?:một|hai|ba|bốn|năm|sáu)\s+(?:tiếng|giờ))'
     r'|(?:đi|đến|tới|vào)\s+(?:trễ|muộn)|(?:về|ra)\s+sớm'
     r'|nghỉ\s+bù|làm\s+bù|bù\s+(?:giờ|công)', re.I,
 )

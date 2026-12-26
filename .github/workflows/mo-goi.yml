@@ -1,0 +1,23 @@
+# Tạm thời: mở gói mã nguồn đã tải lên nhánh này, sẽ xóa ngay sau khi dùng
+name: Mo goi ma nguon
+on:
+  push:
+    branches: [do-loi-ai]
+    paths: ["goi-*"]
+permissions:
+  contents: write
+jobs:
+  mo-goi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          node goi-as.js
+          rm goi-as.*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Dòng công phải có bằng chứng trong tin nguồn"
+          git push

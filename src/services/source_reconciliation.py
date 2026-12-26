@@ -9,8 +9,10 @@ from datetime import date, datetime, timedelta, timezone
 import hashlib
 import re
 
+from .analysis_run import once
 from .identity_context import exact_name_key, identity_hints, name_key, sender_name, source_quote
 from .event_policy import is_annual_leave_text_only, is_plain_leave_text_only, configured_ctv_aliases
+from .spoken_time import DAYS_AGO, compact_durations, plain_dates
 from .paid_break_policy import (PAID_BREAK_MINUTES, PAID_BREAK_SUBTYPE,
                                 is_paid_break_request_line)
 
@@ -32,9 +34,11 @@ DURATION = re.compile(
     r'(?P<unit>giờ|phút|ph|hh|h|p|[\x27’′])(?P<extra>\d{1,2})?'
     r'(?P<minute_suffix>phút|ph|p)?(?!\w)', re.IGNORECASE,
 )
+# "OT 2h - 3h" hay "OT 20h-1h" là một khoảng, không phải một thời lượng: không tự chọn đầu nào.
+NOT_A_RANGE = r'(?!\s*(?:-|–|—|đến|tới)\s*\d{1,2}\s*(?:h|giờ|tiếng|:|ph|p|phút)(?!\w*/))'
 OT_LINE = re.compile(
-    rf'^(?P<people>.+?)\s+{OT_VERB}\s*:?[ ]*'
-    rf'(?P<duration>{DURATION_VALUE})(?!\w)', re.IGNORECASE,
+    rf'^(?P<people>.+?)\s*:?\s+(?:(?:có|đã|phải|cũng|được|ở\s+lại)\s+)*{OT_VERB}\s*:?[ ]*'
+    rf'(?P<duration>{DURATION_VALUE})(?!\w){NOT_A_RANGE}', re.IGNORECASE,
 )
 # Reports sometimes place the measured duration *before* the employee list:
 # "OT 2h: Hào, Hiền" / "OT cho Hào, Hiền: 2h".
@@ -45,18 +49,52 @@ OT_DURATION_FIRST = re.compile(
     re.IGNORECASE,
 )
 OT_PEOPLE_FIRST = re.compile(
-    rf'^{OT_VERB}\s+cho\s+(?P<people>.+?)\s*[:：]\s*(?P<duration>{DURATION_VALUE})(?!\w)',
+    rf'^{OT_VERB}\s+cho\s+(?P<people>.+?)\s*[:：]\s*(?P<duration>{DURATION_VALUE})(?!\w){NOT_A_RANGE}',
     re.IGNORECASE,
 )
+# "OT 14/10: Nam (2h), Yến (1h30)" và "tăng ca ngày 14/10: Nam - 2h; Yến - 45p": mỗi người kèm thời lượng của mình.
+OT_ITEMIZED = re.compile(
+    rf'^(?:dạ\s+)?(?:(?:em|mình|tôi)\s+)?(?:(?:xin\s+(?:phép\s+)?)?(?:báo(?:\s+cáo)?|gửi|BC)\s+)?{OT_VERB}\s+(?:(?:ngày|hôm)\s+)?'
+    r'(?P<day>\d{1,2})\s*/\s*(?P<month>\d{1,2})(?:\s*/\s*(?P<year>20\d{2}))?\s*[:：]\s*(?P<items>.+)$', re.IGNORECASE)
+OT_ITEM = re.compile(
+    rf'^(?P<people>[^():：\d]+?)\s*(?:[(:：]|[-–])?\s*(?P<duration>{DURATION_VALUE})\s*\)?\s*(?:ạ|nhé|nha)?\s*[.!]*$',
+    re.IGNORECASE)
+# "Yến và Thảo mỗi bạn 1h30 OT", "Yến, Thảo mỗi người OT 1h30".
+_EACH = r'^(?P<people>.+?)\s+mỗi\s+(?:bạn|người|anh|chị|em)\s+(?:(?:có|được)\s+)?'
+OT_EACH = (re.compile(rf'{_EACH}{OT_VERB}\s*:?[ ]*(?P<duration>{DURATION_VALUE})(?!\w){NOT_A_RANGE}', re.IGNORECASE),
+           re.compile(rf'{_EACH}(?P<duration>{DURATION_VALUE})\s+{OT_VERB}(?!\w)', re.IGNORECASE))
+# Lời nhờ đứng trước danh sách tên: "Nhờ chị ghi giúp Yến và Thảo...".
+LEAD_IN = re.compile(
+    r'^\s*(?:dạ\s+)?(?:(?:em\s+)?nhờ\s+(?:(?:anh\s+chị|mọi\s+người|anh|chị|bạn|admin|hr)\s+)?)?'
+    r'(?:ghi|tính|chấm|thêm|cập\s+nhật)\s+(?:công\s+)?(?:giúp|hộ|dùm|giùm)\s+(?:em\s+)?(?:cho\s+)?', re.IGNORECASE)
 # Split only the person-list portion of an explicitly measured OT clause.
 # Do not split a surname into separate workers or use the sender as every name.
 PERSON_SEPARATOR = re.compile(r'\s*[,;、&+／/]\s*|\s+(?:và|cùng|với)\s+', re.IGNORECASE)
 MAX_PEOPLE_IN_CLAUSE = 100
+# Những chữ không bao giờ là một phần của tên người trong câu báo công. Phân biệt hoa thường: "anh" là cách gọi còn
+# "Anh" có thể là tên. Gặp một chữ như vậy thì cụm từ không phải tên, để người kiểm tra thay vì tạo ra "người" mới.
+NOT_IN_A_NAME = frozenset("""anh chị bạn em mình tôi cô chú Em Mình Tôi Nhờ nhờ Dạ dạ Vâng vâng ghi giúp hộ dùm giùm tính chấm cho
+mỗi mỗi_người người Hôm hôm qua nay kia Tối tối chiều sáng đêm trưa ngày Ngày tuần tháng từ đến tới lúc khoảng tầm ở lại
+làm thêm có đã sẽ phải cũng được xin phép để và với cùng các mấy cả tổng cộng là thì vì do nên nghỉ đi về trễ sớm bù
+không chưa hỗ trợ đối ứng thay sửa Sửa bỏ Bỏ hủy Hủy huỷ Huỷ xóa Xóa xoá Xoá định muốn Muốn Cho Thêm Tính Ghi báo Báo Nếu nếu
+sếp Sếp bếp Bếp kho Kho quầy Quầy tiệm Tiệm khách Khách thợ Thợ đội Đội bên Bên nhóm Nhóm Tổ Cả Mọi nhưng còn OT ot tăng Tăng ca ai Ai hỏi đăng ký nhắc nếu khi nào gì sao theo""".split())
 
 
 def _ot_clause(clause):
-    return (OT_LINE.match(clause) or OT_DURATION_FIRST.match(clause) or
+    return (OT_EACH[0].match(clause) or OT_EACH[1].match(clause) or
+            OT_LINE.match(clause) or OT_DURATION_FIRST.match(clause) or
             OT_PEOPLE_FIRST.match(clause))
+
+
+def _itemized_clauses(line):
+    """Viết lại dòng liệt kê thành các câu "Nam OT 2h"; có một mục không đọc được thì bỏ cả dòng cho người kiểm tra."""
+    listed = OT_ITEMIZED.match(line.strip())
+    if not listed:
+        return []
+    items = [OT_ITEM.match(part.strip()) for part in re.split(r'\s*[;,]\s*(?![^(]*\))', listed['items']) if part.strip()]
+    if not items or any(item is None for item in items):
+        return []
+    return [f"{item['people'].strip()} OT {item['duration'].strip()}" for item in items]
 
 
 def _listed_people(text, source_text=''):
@@ -80,17 +118,18 @@ def _listed_people(text, source_text=''):
         cleaned.append(candidate)
     if any(not re.fullmatch(r'[\wÀ-ỹ]+(?:\s+[\wÀ-ỹ]+){0,7}(?:\s*\(CTV\))?', n, re.UNICODE)
            or re.search(r'\b(?:team|ngày|tháng|tổng|mọi|người)\b', n, re.IGNORECASE)
+           or NOT_IN_A_NAME.intersection(n.split()) or any(word.isdigit() for word in n.split())
            for n in cleaned):
         return []
     return cleaned
 
 
 CONTEXT_OT_LINE = re.compile(
-    rf'^(?P<people>.+?)\s+(?P<duration>{DURATION_VALUE})(?!\w)',
+    rf'^(?P<people>.+?)\s*:?\s+(?P<duration>{DURATION_VALUE})(?!\w){NOT_A_RANGE}',
     re.IGNORECASE,
 )
 DATE_AT_START = re.compile(r'^\s*(?P<day>\d{1,2})\s*/\s*(?P<month>\d{1,2})(?:\s*/\s*(?P<year>20\d{2}))?\s*')
-DATE_HEADER = re.compile(r'\bngày\s+(?P<day>\d{1,2})\s*/\s*(?P<month>\d{1,2})(?:\s*/\s*(?P<year>20\d{2}))?\b', re.IGNORECASE)
+DATE_HEADER = re.compile(r'\b(?:ngày|hôm)\s+(?P<day>\d{1,2})\s*/\s*(?P<month>\d{1,2})(?:\s*/\s*(?P<year>20\d{2}))?\b', re.IGNORECASE)
 TEAM_DATE_HEADER = re.compile(
     r'^\s*(?:team|nhóm)\s+[^:\n：]{1,120}[:：]\s*'
     r'(?P<day>\d{1,2})\s*/\s*(?P<month>\d{1,2})(?:\s*/\s*(?P<year>20\d{2}))?\s*[:：;–-]?\s*$',
@@ -175,14 +214,23 @@ def _minutes(text):
     return int(result) if 0 < result <= 1440 and result.is_integer() else None
 
 
-def _vn_message_date(message):
+def _vn_message_time(message):
     try:
         moment = datetime.fromisoformat(str(message['send_time']).replace('Z', '+00:00'))
-        if moment.tzinfo:
-            moment = moment.astimezone(timezone(timedelta(hours=7)))
-        return moment.date()
+        return moment.astimezone(timezone(timedelta(hours=7))) if moment.tzinfo else moment
     except (ValueError, TypeError, KeyError):
         return None
+
+
+def _vn_message_date(message):
+    moment = _vn_message_time(message)
+    return moment.date() if moment else None
+
+
+def _sent_after_midnight(message):
+    """Tin gửi lúc 0 giờ đến 5 giờ sáng: "hôm nay", "tối nay" thường là ca vừa xong của ngày hôm trước, nên phải hỏi lại."""
+    moment = _vn_message_time(message)
+    return bool(moment and moment.hour < 5)
 
 
 
@@ -336,6 +384,9 @@ def _split_inline_ot_clauses(text):
     duration occurs before the separator and another explicit OT follows it.
     This avoids inventing durations for names sharing a single OT statement.
     """
+    itemized = _itemized_clauses(text)
+    if itemized:
+        return itemized
     remainder = text.strip()
     clauses = []
     while remainder:
@@ -356,9 +407,32 @@ def _split_inline_ot_clauses(text):
     return clauses or [text]
 
 
+RELATIVE_DAY = re.compile(
+    r'^\s*(?:dạ\s+)?(?:(?:hôm|tối|đêm|chiều|trưa|sáng)\s+(?P<word>qua|nay|kia))\s*[,:]?\s+', re.IGNORECASE)
+BULLET = re.compile(r'^(?:[-*•+–]|\d{1,2}[.)])\s+')
+# "Team Bếp OT ngày 14/10" rồi mỗi dòng dưới là "An 2h": chữ OT nằm ở tiêu đề.
+OT_HEADING = re.compile(rf'(?<!\w){OT_VERB}(?!\w)(?!\s*:?\s*\d+\s*(?:h|giờ|p|ph|phút|tiếng)(?!\w))', re.IGNORECASE)
+# "Em xin báo cáo OT" là báo cáo thật; "An xin OT" là lời xin.
+REPORTING = r'(?!\s+(?:phép\s+)?(?:báo|gửi|ghi|khai|bổ\s+sung|cập\s+nhật|xác\s+nhận|tổng\s+hợp))'
+NOT_A_HEADING = re.compile(rf'(?<!\w)(?:dự\s+kiến|kế\s+hoạch|đăng\s+ký|sẽ|không|chưa|xin{REPORTING}|tổng(?!\s+hợp))(?!\w)', re.IGNORECASE)
+
+
+def _is_ot_heading(line):
+    return bool(OT_HEADING.search(line) and not NOT_A_HEADING.search(line) and not DURATION.search(line))
+
+
+def _relative_day(line, sent):
+    """Ngày của câu mở đầu bằng "Hôm qua", "Tối nay"...; None khi câu không mở đầu như vậy."""
+    match = RELATIVE_DAY.match(line)
+    return (sent - timedelta(days=DAYS_AGO[match['word'].casefold()])).isoformat() if match and sent else None
+
+
 def _report_ot_line(line):
     """Remove an optional inline date header without removing employee names."""
-    line = line.strip()
+    line = LEAD_IN.sub('', RELATIVE_DAY.sub('', BULLET.sub('', line.strip())))
+    listed = OT_ITEMIZED.match(line)
+    if listed:
+        return line, listed
     dated = DATE_AT_START.match(line)
     if dated:
         return line[dated.end():].lstrip(' :;-'), dated
@@ -448,8 +522,13 @@ def _fully_explicit_overtime_report(message, claims):
 def _active_body(message):
     # Chatwork [qt] blocks quote somebody else's old message and cannot create
     # another payroll event. Preserve the original message in the snapshot.
-    body = str(message.get('body') or '')
-    return re.sub(r'\[qt\][\s\S]*?\[/qt\]', ' ', body, flags=re.IGNORECASE)
+    raw = str(message.get('body') or '')
+    return once(lambda: _read_body(raw, message), 'active_body', raw, str(message.get('send_time')))
+
+
+def _read_body(raw, message):
+    body = re.sub(r'\[qt\][\s\S]*?\[/qt\]', ' ', raw, flags=re.IGNORECASE)
+    return plain_dates(compact_durations(body), _vn_message_date(message), not _sent_after_midnight(message))
 
 
 def _typed_leave_claims(message, month, year):
@@ -649,11 +728,14 @@ def extract_explicit_claims(message, snapshot, month, year, roster_policy=False)
         if header and not re.search(rf'\b{OT_VERB}\s*\d', line, re.IGNORECASE):
             header_day = _report_work_date(header['day'], header['month'], header['year'],
                                            month, year, send_day)
+            if header_day and _is_ot_heading(line):
+                explicit_ot_days.add(header_day)
         people_line, dated = _report_ot_line(line)
         value = (_report_work_date(dated['day'], dated['month'], dated['year'], month, year, send_day)
                  if dated else (_report_work_date(header['day'], header['month'],
                                                  header['year'], month, year, send_day)
-                                if header else header_day))
+                                if header else (None if _sent_after_midnight(message) else
+                                                _relative_day(line, send_day)) or header_day))
         # Do not lose the named workers just because the OT report omitted its
         # work date. Keep a provisional SEND date only as a review-only event;
         # it must never be counted as confirmed payroll/OT.
@@ -662,6 +744,8 @@ def extract_explicit_claims(message, snapshot, month, year, roster_policy=False)
             value = send_day.isoformat()
         if not value or (int(value[5:7]), int(value[:4])) != (month, year):
             continue
+        if re.search(r'\?\s*(?:ạ|nhỉ)?\s*$', line):
+            continue                                              # câu hỏi, chưa phải báo cáo
         for clause in _split_inline_ot_clauses(people_line):
             record = _ot_clause(clause)
             if not record and value in explicit_ot_days and not re.search(
@@ -754,7 +838,7 @@ def _supplement(claim):
               if claim['identity_uncertain'] else None)
     event = {
         'person_id': _source_alias_id(claim),
-        '_literal_claim_name': name,
+        '_literal_claim_name': name, 'read_from_source': True,
         'employee_name': name, 'identity_evidence': claim['identity_evidence'],
         'identity_uncertain': bool(claim['identity_uncertain']),
         'event_date': claim['event_date'], 'event_type': claim['event_type'],
@@ -846,7 +930,7 @@ def _certify_first_person_no_compensation(row, claim, message):
                ot_minutes=0, ot_used_minutes=0, ot_credit_date=None,
                start_time=None, end_time=None, leave_days=None,
                identity_uncertain=False, needs_review=False,
-               review_reason=None, confidence=0.96)
+               review_reason=None, confidence=0.96, read_from_source=True)
     return True
 
 
@@ -1043,7 +1127,7 @@ def reconcile_explicit_records(events, snapshot, month, year, roster_policy=Fals
                 if len(matches) == 1:
                     row = matches[0]
                     if claim.get('makeup_requested'):
-                        row.update(makeup_requested=True,compensation_pending=False,
+                        row.update(makeup_requested=True,compensation_pending=False,read_from_source=True,
                                    requested_minutes=claim['requested_minutes'],minutes_compensated=claim['minutes_compensated'],
                                    minutes_not_compensated=0,paid_break_minutes=0,ot_minutes=0,ot_used_minutes=0,
                                    leave_days=None,ot_credit_date=None,start_time=None,end_time=None,

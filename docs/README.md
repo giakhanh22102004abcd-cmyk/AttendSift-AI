@@ -12,6 +12,7 @@
 | Mục tiêu và định dạng 5 sheet Excel | [Font, màu sáng, khung bảng, ID cuối bảng và tổng giờ CTV](EXCEL_FORMAT.md) |
 | Chuyển từ CTV sang chính thức | [Ngày chính thức, phân loại theo ngày làm việc và tạo phiên mới](EMPLOYMENT_DATES.md) |
 | Xuất đủ nhân viên chính thức | [Nhân viên không phát sinh, tên Chatwork đảo thứ tự và tạo phiên mới](OFFICIAL_ROSTER_EXPORT.md) |
+| Khi AI đọc sai một tin | [Đo xem cái sai có lọt vào bảng công không, ngày 27/12/2026](DO_LOI_AI.md) |
 | Tra trường hợp cụ thể | [Nghỉ có lương](CHINH_SACH_NGHI_30_PHUT_CO_LUONG.md) · [Mẫu báo công](MAU_BAO_CAO_CHAM_CONG.md) |
 | Triển khai website | [Cloud](CLOUD_OPERATIONS.md) · [Retention](RETENTION_3_MONTHS.md) |
 | Kiểm tra và đóng góp | [Kiểm thử](TESTING.md) · [Bảo vệ dữ liệu](PRIVACY_AND_SECURITY.md) |

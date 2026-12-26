@@ -9,7 +9,7 @@ from tests.test_typed_leave_and_workbook_layout import ROSTER, message
 def test_long_messages_and_headers_are_readable_without_shrinking_to_65_percent():
     body='Team Demo: ngày 8/10\nLan Demo OT 3h30\nAn Demo (CTV) OT 1h30\n'+'\n'.join(
         'Dòng minh họa công việc '+str(i) for i in range(12))
-    sources=[message(body),message('Em xin phép nghỉ 4 ngày 19/10-22/10 (Phép năm)','DEMO-2')]
+    sources=[message(body,sent='2026-10-08T20:00:00+07:00'),message('Em xin phép nghỉ 4 ngày 19/10-22/10 (Phép năm)','DEMO-2')]
     events=finalize([],sources,10,2026,'DEMO',employee_registry=ROSTER)
     output=BytesIO()
     export_to_excel(events,dict(month=10,year=2026,snapshot=sources,

@@ -5,6 +5,8 @@ from datetime import date
 from .employee_registry import name_key
 from .identity_context import sender_name
 from .event_policy import is_ctv_text_only
+from .analysis_run import once
+from .spoken_time import compact_durations
 
 REVIEW_FIELDS = {'classification', 'employee_id'}
 
@@ -115,7 +117,7 @@ def _ot_name_claimed_in_body(name, linked_messages):
     name_pattern = r'(?<!\w)' + r'\s+'.join(re.escape(part) for part in key.split()) + r'(?!\w)'
     ot_pattern = re.compile(r'(?:\bot\b|tăng\s+ca|làm\s+thêm)\s*:?[ ]*\d', re.I)
     for message in linked_messages:
-        for raw_line in str(message.get('body') or '').splitlines():
+        for raw_line in compact_durations(message.get('body') or '').splitlines():
             line = unicodedata.normalize('NFC', raw_line).casefold()
             name_match = re.search(name_pattern, line)
             # Source spelling may omit tone marks. Only apply the fallback
@@ -270,8 +272,8 @@ def _same_day_ot_identity(event, matches, snapshot, people):
     if not re.fullmatch(r'20\d{2}-\d{2}-\d{2}', day):
         return None
     from .source_reconciliation import extract_explicit_claims
-    claims = [claim for message in snapshot for claim in extract_explicit_claims(
-        message, snapshot, int(day[5:7]), int(day[:4]), roster_policy=True)]
+    claims = once(lambda: [claim for message in snapshot for claim in extract_explicit_claims(
+        message, snapshot, int(day[5:7]), int(day[:4]), roster_policy=True)], 'roster_claims', day[:7], owner=snapshot)
     linked = [c for c in claims if c['source_id'] in (event.get('source_message_ids') or [])
               and c['event_date'] == day and c['event_type'] == 'Tăng ca'
               and c['ot_minutes'] == event.get('ot_minutes')
@@ -317,9 +319,14 @@ def classify(event, roster, snapshot, override=None):
             event['identity_match_basis'] = 'same_team_work_date_and_ot_minutes'
     evidence_key = name_key(bare_name(event.get('identity_evidence')))
     evidence_matches = candidates(evidence_key, people)
-    quoted_ot = _ot_name_claimed_in_body(evidence_key, linked_messages)
+    overtime = str(event.get('event_type') or '').casefold() in {'tăng ca', 'ot'}
+    # Sender accounts may already have expanded "Dung" to a full name that the text never spells out. The quoted
+    # short name is still the evidence; it must be in the body and belong to exactly one registered employee.
+    quoted = (_ot_name_claimed_in_body(evidence_key, linked_messages) if overtime else
+              bool(evidence_key) and any(re.search(r'(?<!\w)' + re.escape(evidence_key) + r'(?!\w)', name_key(m.get('body')))
+                                         for m in linked_messages))
     literal_in_source = (_ot_name_claimed_in_body(original, linked_messages)
-                         if str(event.get('event_type') or '').casefold() in {'tăng ca', 'ot'}
+                         if overtime
                          else any(key and re.search(r'(?<!\w)' + re.escape(key) + r'(?!\w)',
                                               name_key(m.get('body'))) for m in linked_messages))
     # Self-request evidence is valid when sender matches one roster identity;
@@ -335,10 +342,13 @@ def classify(event, roster, snapshot, override=None):
     # A model-supplied full name is not proof by itself. For an OT line,
     # explicitly quoted, unique short-name evidence must also appear next to
     # an OT duration in the original source.
-    verified_quote = (quoted_ot and len(evidence_matches) == 1 and
+    verified_quote = (quoted and len(evidence_matches) == 1 and
                       len(matches) == 1 and evidence_matches[0]['id'] == matches[0]['id'])
+    from .source_evidence import proven_in_source
     supported = (literal_in_source or first_person_sender or sender_self_report or
-                 verified_quote or verified_source_ot or id_verified or day_verified)
+                 verified_quote or verified_source_ot or id_verified or day_verified or
+                 len(matches) == len(evidence_matches) == 1 and matches[0]['id'] == evidence_matches[0]['id'] and
+                 proven_in_source(event, linked_messages))
     # A first-person Chatwork profile with a conflicting registered account ID
     # must not be silently accepted, even when the sender spells their name.
     sender_account_conflict = bool(len(matches) == 1 and any(

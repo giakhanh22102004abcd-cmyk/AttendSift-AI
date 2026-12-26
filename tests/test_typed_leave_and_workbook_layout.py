@@ -157,7 +157,7 @@ def test_annual_and_unpaid_categories_stay_with_their_own_dates():
 
 
 def test_makeup_leave_does_not_erase_existing_verified_overtime():
-    sources=[message('Team Demo: ngày 22/10\nLan Demo OT 2h'),
+    sources=[message('Team Demo: ngày 22/10\nLan Demo OT 2h',sent='2026-10-22T20:00:00+07:00'),
              message('Em xin phép nghỉ chiều ngày 23/10 (làm bù), nghỉ cả ngày 26/10 (không lương).','DEMO-M2')]
     events=finalize([],sources,10,2026,'DEMO',employee_registry=ROSTER)
     wb=workbook(events,sources)

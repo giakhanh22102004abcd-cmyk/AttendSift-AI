@@ -70,6 +70,8 @@ Local and Cloud do not automatically share databases, registries or keys. Changi
 
 The business-rule release on **21 October 2026** recorded **542 passing tests and one PostgreSQL-dependent skip**. Its EXE passed runtime, native WebView2 and browser workflow checks at 320/390/1440 px. These are recorded results for that build, not a guarantee for every Windows machine. [Build evidence](docs/verification/chamcongmautrang-2026-10-21-phan-loai.json).
 
+On **27 December 2026** the pipeline was tested against simulated AI answers, each with one deliberate mistake (a missing person, wrong minutes, wrong date, wrong or invented person). The share of messages where the mistake reached the attendance totals, or where worked time vanished without a prompt, went from 0.1% to **0 of 4,854** for documented formats, from 46.8% to **0 of 7,200** for free-form sentences, from 63.1% to **0 of 4,800** for a sentence set locked before its first run, and from 21.5% to **0 of 2,600** for plans, questions and messages naming two people. Unproven rows wait for a person instead. This measures the safety net, not any model's accuracy. [Method and limits, Vietnamese](docs/DO_LOI_AI.md).
+
 UI and document checks for this revision are reported separately in the [delivery record](docs/proposal/DELIVERY.md). No independent real-world AI accuracy or time-saving benchmark is available.
 
 The [Chatwork endpoint](https://developer.chatwork.com/reference/get-rooms-room_id-messages) returns at most 100 messages per call. Catch-up cannot guarantee complete historical recovery. Missing source history, unresolved identities and draft exports require review before payroll-related use. Cloud retention is described in the [three-month policy](docs/RETENTION_3_MONTHS.md).
